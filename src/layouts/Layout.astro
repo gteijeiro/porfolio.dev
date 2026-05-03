@@ -6,6 +6,7 @@ import Footer from "../components/Footer.astro"
 import { ViewTransitions } from "astro:transitions"
 import { getLangFromPath } from "@/i18n"
 import type { Lang } from "@/i18n"
+import Analytics from "@vercel/analytics/astro"
 
 interface Props {
   title: string
@@ -39,6 +40,7 @@ const lang = propLang ?? getLangFromPath(Astro.url)
     <Header lang={lang} />
     <slot />
     <Footer lang={lang} />
+    <Analytics />
     <script>
       const setupReveal = () => {
         const elements = document.querySelectorAll(".reveal")
