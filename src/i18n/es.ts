@@ -1,7 +1,7 @@
 export const es = {
   layout: {
     titleHome:
-      "Porfolio de Guillermo Teijeiro Desarrollador de Software +15 anos de experiencia.",
+      "Porfolio de Guillermo Teijeiro Desarrollador de Software Freelancer +15 anos de experiencia.",
     sections: {
       experience: "Experiencia laboral",
       projects: "Proyectos",
@@ -19,7 +19,7 @@ export const es = {
   hero: {
     badge: "Disponible para oportunidades remotas",
     intro: "+15 anos de experiencia. ",
-    role: "Desarrollador de Software",
+    role: "Desarrollador de Software Freelancer",
     location: " de Cordoba, Argentina.",
     contact: "Contactame",
   },

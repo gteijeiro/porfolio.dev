@@ -1,7 +1,7 @@
 export const en = {
   layout: {
     titleHome:
-      "Guillermo Teijeiro Portfolio - Software Developer with 15+ years of experience.",
+      "Guillermo Teijeiro Portfolio - Freelance Software Developer with 15+ years of experience.",
     sections: {
       experience: "Work experience",
       projects: "Projects",
@@ -19,7 +19,7 @@ export const en = {
   hero: {
     badge: "Open to remote opportunities",
     intro: "15+ years of experience. ",
-    role: "Software Developer",
+    role: "Freelance Software Developer",
     location: " from Cordoba, Argentina.",
     contact: "Contact me",
   },
