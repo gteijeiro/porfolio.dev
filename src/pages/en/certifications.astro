@@ -1,0 +1,16 @@
+---
+import CertificationsPage from "@/components/CertificationsPage.astro"
+import { getI18n } from "@/i18n"
+import Layout from "@/layouts/Layout.astro"
+
+const lang = "en"
+const text = getI18n(lang)
+---
+
+<Layout
+  title={text.layout.titleCertifications}
+  description={text.layout.descriptionCertifications}
+  lang={lang}
+>
+  <CertificationsPage lang={lang} />
+</Layout>

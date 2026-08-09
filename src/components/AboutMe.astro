@@ -6,21 +6,67 @@ interface Props {
   lang?: Lang
 }
 
-const personalImageAlt = "Guillermo Teijeiro"
 const { lang = "es" } = Astro.props
 const paragraphs = getI18n(lang).about.paragraphs
 ---
 
-<article class="reveal reveal-children flex flex-col items-center justify-center gap-8 text-gray-700 dark:text-gray-300 md:flex-row">
-  <div
-    class="reveal-child [&>p]:mb-4 [&>p>strong]:text-yellow-500 dark:[&>p>strong]:text-yellow-100 [&>p>strong]:font-normal [&>p>strong]:font-mono text-pretty order-2 md:order-1"
-    style="--reveal-delay: 0ms;"
-  >
+<article class="about-article reveal reveal-children">
+  <div class="about-copy">
     {paragraphs.map((text, index) => (
-      <p class="reveal-child" style={`--reveal-delay: ${80 + index * 80}ms;`}>{text}</p>
+      <p
+        class:list={["reveal-child", index === 0 && "about-lead"]}
+        style={`--reveal-delay: ${Math.min(index * 55, 330)}ms;`}
+      >
+        {text}
+      </p>
     ))}
   </div>
-
-  <img width="200" height="200" src="/me.png" alt={personalImageAlt} class="reveal-child order-1 object-cover w-64 h-full p-1 md:order-2 rotate-3 lg:p-2 lg:w-64 aspect-square rounded-2xl bg-black/20 dark:bg-yellow-500/5 ring-1 ring-black/70 dark:ring-white/20 " style="object-position: 50% 50%; --reveal-delay: 120ms;">
-
 </article>
+
+<style>
+  .about-article {
+    overflow: hidden;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 1.5rem;
+    padding: clamp(1.35rem, 4vw, 2.5rem);
+    color: rgb(71 85 105);
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 24px 70px -58px rgba(15, 23, 42, 0.6);
+  }
+
+  .about-copy { font-size: 1rem; line-height: 1.78; }
+
+  .about-copy p {
+    margin-bottom: 1.25rem;
+    break-inside: avoid;
+  }
+
+  .about-copy p:last-child { margin-bottom: 0; }
+
+  .about-lead {
+    column-span: all;
+    margin-bottom: 2rem !important;
+    border-left: 3px solid #d9a441;
+    padding: 0.25rem 0 0.25rem 1rem;
+    color: rgb(30 41 59);
+    font-size: clamp(1.08rem, 2vw, 1.25rem);
+    font-weight: 570;
+    line-height: 1.65;
+  }
+
+  :global(.dark) .about-article {
+    border-color: rgb(51 65 85);
+    color: rgb(203 213 225);
+    background: rgba(15, 23, 42, 0.55);
+  }
+
+  :global(.dark) .about-lead { color: rgb(241 245 249); }
+
+  @media (min-width: 900px) {
+    .about-copy {
+      column-count: 2;
+      column-gap: 3rem;
+      column-rule: 1px solid rgba(100, 116, 139, 0.16);
+    }
+  }
+</style>

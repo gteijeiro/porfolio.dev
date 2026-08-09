@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
+    "certifications:build": "node scripts/build-certifications.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -5,6 +5,7 @@ import Badge from "@/components/Badge.astro"
 import LinkedInIcon from "@/components/icons/LinkedIn.astro"
 import MailIcon from "@/components/icons/Mail.astro"
 import SocialPill from "@/components/SocialPill.astro"
+
 interface Props {
   lang?: Lang
 }
@@ -14,42 +15,210 @@ const { lang = "es" } = Astro.props
 const text = getI18n(lang).hero
 ---
 
-<div class="max-w-xl">
-  <div class="flex flex-col sm:flex-row gap-4 mb-4 sm:items-center">
-    <img
-      class="rounded-full shadow-lg size-16"
-      src="/me2.jpeg"
-      alt={personalImageAlt}
-    />
+<div class="hero reveal">
+  <div class="hero-content">
     <a
       href="https://linkedin.com/in/guillermo-teijeiro-7781a232"
       target="_blank"
       rel="noopener"
-      class="flex items-center min-w-0 max-w-full transition md:justify-center md:hover:scale-105"
+      class="badge-link"
     >
       <Badge>{text.badge}</Badge>
     </a>
+
+    <h1>Guillermo Teijeiro</h1>
+    <p class="hero-description">
+      {text.intro}
+      <strong>{text.role}</strong>
+      {text.location}
+    </p>
+
+    <nav class="hero-actions" aria-label="Social links">
+      <SocialPill href="mailto:gteijeiro29@gmail.com">
+        <MailIcon class="size-4" />
+        {text.contact}
+      </SocialPill>
+      <SocialPill href="https://linkedin.com/in/guillermo-teijeiro-7781a232">
+        <LinkedInIcon class="size-4" />
+        LinkedIn
+      </SocialPill>
+    </nav>
   </div>
-  <h1
-    class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
-  >
-    Guillermo Teijeiro
-  </h1>
-  <p
-    class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
-  >
-    {text.intro}
-    <strong>{text.role}</strong>
-    {text.location}
-  </p>
-  <nav class="flex flex-wrap gap-4 mt-8">
-    <SocialPill href="mailto:gteijeiro29@gmail.com">
-      <MailIcon class="size-4" />
-      {text.contact}
-    </SocialPill>
-    <SocialPill href="https://linkedin.com/in/guillermo-teijeiro-7781a232">
-      <LinkedInIcon class="size-4" />
-      LinkedIn
-    </SocialPill>
-  </nav>
+
+  <div class="portrait-column" aria-hidden="true">
+    <div class="portrait-orbit"></div>
+    <div class="portrait-frame">
+      <img
+        src="/profile.webp"
+        alt={personalImageAlt}
+        width="640"
+        height="640"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+    <span class="portrait-dot portrait-dot-primary"></span>
+    <span class="portrait-dot portrait-dot-secondary"></span>
+  </div>
 </div>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    overflow: hidden;
+    border: 1px solid rgba(71, 85, 105, 0.2);
+    border-radius: 2rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    background:
+      radial-gradient(circle at 90% 12%, rgba(14, 165, 233, 0.13), transparent 32%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(241, 245, 249, 0.58));
+    box-shadow: 0 30px 90px -58px rgba(15, 23, 42, 0.5);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    width: 11rem;
+    height: 11rem;
+    left: -7rem;
+    bottom: -7rem;
+    border: 1px solid rgba(217, 164, 65, 0.28);
+    border-radius: 999px;
+    box-shadow: 0 0 0 2.5rem rgba(217, 164, 65, 0.04);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .badge-link {
+    display: inline-flex;
+    max-width: 100%;
+    transition: transform 180ms ease;
+  }
+
+  .badge-link:hover { transform: translateY(-2px); }
+
+  h1 {
+    margin-top: 1.4rem;
+    color: rgb(30 41 59);
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    font-weight: 760;
+    letter-spacing: -0.055em;
+    line-height: 0.96;
+  }
+
+  .hero-description {
+    max-width: 42rem;
+    margin-top: 1.6rem;
+    color: rgb(51 65 85);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.62;
+  }
+
+  .hero-description strong {
+    color: #b77918;
+    font-weight: 730;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .portrait-column {
+    position: relative;
+    display: grid;
+    width: min(74vw, 18rem);
+    margin: 0 auto;
+    place-items: center;
+  }
+
+  .portrait-frame {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    width: 100%;
+    border: 0.5rem solid rgba(255, 255, 255, 0.72);
+    border-radius: 38% 38% 46% 46% / 32% 32% 52% 52%;
+    background: #1769aa;
+    box-shadow:
+      0 26px 58px -26px rgba(15, 23, 42, 0.68),
+      0 0 0 1px rgba(23, 105, 170, 0.22);
+    transform: rotate(1.5deg);
+  }
+
+  .portrait-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transform: scale(1.025);
+  }
+
+  .portrait-orbit {
+    position: absolute;
+    inset: -1.1rem;
+    border: 1px solid rgba(23, 105, 170, 0.2);
+    border-radius: 46% 54% 43% 57%;
+    transform: rotate(-8deg);
+  }
+
+  .portrait-dot {
+    position: absolute;
+    z-index: 2;
+    border-radius: 999px;
+    box-shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.65);
+  }
+
+  .portrait-dot-primary {
+    width: 1.1rem;
+    height: 1.1rem;
+    right: 2%;
+    top: 13%;
+    background: #d9a441;
+  }
+
+  .portrait-dot-secondary {
+    width: 0.7rem;
+    height: 0.7rem;
+    left: 2%;
+    bottom: 17%;
+    background: #1d8fc4;
+  }
+
+  :global(.dark) .hero {
+    border-color: rgba(100, 116, 139, 0.25);
+    background:
+      radial-gradient(circle at 90% 12%, rgba(14, 165, 233, 0.14), transparent 34%),
+      linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(17, 29, 51, 0.5));
+  }
+
+  :global(.dark) h1 { color: rgb(248 250 252); }
+  :global(.dark) .hero-description { color: rgb(203 213 225); }
+  :global(.dark) .hero-description strong { color: #f4cf82; }
+  :global(.dark) .portrait-frame { border-color: rgba(226, 232, 240, 0.16); }
+  :global(.dark) .portrait-orbit { border-color: rgba(125, 211, 252, 0.22); }
+
+  @media (min-width: 768px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); }
+  }
+
+  @media (max-width: 767px) {
+    .hero { text-align: left; }
+    .portrait-column { order: -1; width: min(48vw, 10.5rem); }
+    .hero-actions { margin-top: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge-link { transition: none; }
+  }
+</style>

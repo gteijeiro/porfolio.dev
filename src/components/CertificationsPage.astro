@@ -1,0 +1,544 @@
+---
+import { certifications } from "@/data/certifications"
+import { getI18n } from "@/i18n"
+import type { Lang } from "@/i18n"
+
+interface Props {
+  lang?: Lang
+}
+
+const { lang = "es" } = Astro.props
+const copy = getI18n(lang).certifications
+const locale = lang === "en" ? "en-US" : "es-AR"
+const years = [...new Set(certifications.flatMap((item) => item.year ?? []))].sort(
+  (left, right) => right - left,
+)
+const providers = [...new Set(certifications.map((item) => item.provider))].sort()
+const yearHues = [205, 166, 35, 8, 125, 52, 190, 23, 217, 147, 44, 197, 14, 176, 30]
+const getYearHue = (year: number) => {
+  const index = years.indexOf(year)
+  return yearHues[index % yearHues.length]
+}
+
+const formatDate = (date: string) => {
+  if (!date) return copy.unknownDate
+  if (/^\d{4}$/.test(date)) return date
+
+  const yearMonth = date.match(/^(\d{4})-(\d{2})$/)
+  if (yearMonth) {
+    return new Intl.DateTimeFormat(locale, {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${date}-01T00:00:00Z`))
+  }
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return date
+
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`))
+}
+---
+
+<main class="certifications-page px-4 pb-8 pt-24 md:pt-32">
+  <section class="mx-auto max-w-7xl" aria-labelledby="certifications-title">
+    <div class="hero-grid reveal">
+      <div>
+        <p class="eyebrow">
+          <span aria-hidden="true"></span>
+          {copy.eyebrow}
+        </p>
+        <h1 id="certifications-title">{copy.title}</h1>
+      </div>
+
+      <dl class="stats" aria-label={copy.title}>
+        <div>
+          <dt>{copy.stats.certificates}</dt>
+          <dd>{certifications.length}</dd>
+        </div>
+        <div>
+          <dt>{copy.stats.providers}</dt>
+          <dd>{providers.length}</dd>
+        </div>
+        <div>
+          <dt>{copy.stats.years}</dt>
+          <dd>{years.length}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="filters-panel reveal" data-certification-controls>
+      <div class="filters-heading">
+        <div>
+          <p class="filters-kicker">{copy.filters.title}</p>
+        </div>
+      </div>
+
+      <div class="filters-grid">
+        <label>
+          <span>{copy.filters.year}</span>
+          <select data-filter-year>
+            <option value="">{copy.filters.allYears}</option>
+            {years.map((year) => <option value={year}>{year}</option>)}
+          </select>
+        </label>
+
+        <label>
+          <span>{copy.filters.sort}</span>
+          <select data-sort>
+            <option value="newest">{copy.sort.newest}</option>
+            <option value="oldest">{copy.sort.oldest}</option>
+            <option value="category">{copy.sort.category}</option>
+            <option value="topic">{copy.sort.topic}</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="certificate-grid" data-certification-grid>
+      {certifications.map((certificate, index) => (
+        <article
+          class="certificate-card reveal"
+          data-certification-card
+          data-id={certificate.id}
+          data-title={certificate.title}
+          data-provider={certificate.provider}
+          data-category={certificate.category}
+          data-category-label={copy.categories[certificate.category]}
+          data-topic={certificate.topic}
+          data-topic-label={copy.topics[certificate.topic]}
+          data-year={certificate.year ?? ""}
+          data-date={certificate.sortDate}
+          style={`--card-index: ${index % 9}`}
+        >
+          <button
+            type="button"
+            class="certificate-preview"
+            data-open-certificate
+            data-image={certificate.image}
+            data-title={certificate.title}
+            data-provider={certificate.provider}
+            data-date={formatDate(certificate.date)}
+            data-verification={certificate.verificationUrl}
+            aria-label={`${copy.view}: ${certificate.title}`}
+          >
+            <img
+              src={certificate.thumbnail}
+              alt={`Certificate: ${certificate.title}`}
+              width="360"
+              height="254"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="preview-action">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                <circle cx="12" cy="12" r="2.5"></circle>
+              </svg>
+              {copy.view}
+            </span>
+          </button>
+
+          <div class="certificate-body">
+            <div class="card-meta">
+              <span class="provider">{certificate.provider}</span>
+              {certificate.year && (
+                <span class="year" style={`--year-hue: ${getYearHue(certificate.year)}`}>
+                  {certificate.year}
+                </span>
+              )}
+            </div>
+            <h2>{certificate.title}</h2>
+            <p class="date">{copy.issued}: {formatDate(certificate.date)}</p>
+            <div class="tags">
+              <span>{copy.categories[certificate.category]}</span>
+              <span>{copy.topics[certificate.topic]}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="empty-state" data-empty-state hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 4h16v16H4zM8 9h8M8 13h5"></path>
+      </svg>
+      <h2>{copy.emptyTitle}</h2>
+      <p>{copy.emptyText}</p>
+    </div>
+  </section>
+
+  <dialog class="certificate-dialog" data-certificate-dialog aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="dialog-close" type="button" data-dialog-close aria-label={copy.close}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+      <div class="dialog-image-shell">
+        <div class="image-loader" aria-hidden="true"></div>
+        <img data-dialog-image alt="" decoding="async" />
+      </div>
+      <div class="dialog-info">
+        <div>
+          <p data-dialog-provider></p>
+          <h2 id="dialog-title" data-dialog-title></h2>
+          <span data-dialog-date></span>
+        </div>
+        <a data-dialog-verification target="_blank" rel="noreferrer">
+          {copy.verify}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 5h5v5M19 5l-8 8M19 13v6H5V5h6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+</main>
+
+<script>
+  const setupCertifications = () => {
+    const controls = document.querySelector<HTMLElement>("[data-certification-controls]")
+    if (!controls || controls.dataset.initialized === "true") return
+    controls.dataset.initialized = "true"
+
+    const grid = document.querySelector<HTMLElement>("[data-certification-grid]")
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-certification-card]"))
+    const emptyState = document.querySelector<HTMLElement>("[data-empty-state]")
+    const year = controls.querySelector<HTMLSelectElement>("[data-filter-year]")
+    const sort = controls.querySelector<HTMLSelectElement>("[data-sort]")
+
+    if (!grid || !emptyState || !year || !sort) return
+
+    const applyFilters = () => {
+      let visible = 0
+
+      cards.forEach((card) => {
+        const matches = !year.value || card.dataset.year === year.value
+
+        card.hidden = !matches
+        if (matches) visible += 1
+      })
+
+      const direction = sort.value === "oldest" ? 1 : -1
+      cards
+        .sort((left, right) => {
+          if (sort.value === "category") {
+            return (left.dataset.categoryLabel ?? "").localeCompare(right.dataset.categoryLabel ?? "")
+          }
+          if (sort.value === "topic") {
+            return (left.dataset.topicLabel ?? "").localeCompare(right.dataset.topicLabel ?? "")
+          }
+          return direction * (left.dataset.date ?? "").localeCompare(right.dataset.date ?? "")
+        })
+        .forEach((card) => grid.append(card))
+
+      emptyState.hidden = visible !== 0
+    }
+
+    controls.addEventListener("input", applyFilters)
+    controls.addEventListener("change", applyFilters)
+
+    const dialog = document.querySelector<HTMLDialogElement>("[data-certificate-dialog]")
+    const dialogImage = dialog?.querySelector<HTMLImageElement>("[data-dialog-image]")
+    const dialogTitle = dialog?.querySelector<HTMLElement>("[data-dialog-title]")
+    const dialogProvider = dialog?.querySelector<HTMLElement>("[data-dialog-provider]")
+    const dialogDate = dialog?.querySelector<HTMLElement>("[data-dialog-date]")
+    const dialogVerification = dialog?.querySelector<HTMLAnchorElement>("[data-dialog-verification]")
+
+    if (dialog && dialogImage && dialogTitle && dialogProvider && dialogDate && dialogVerification) {
+      document.querySelectorAll<HTMLButtonElement>("[data-open-certificate]").forEach((button) => {
+        button.addEventListener("click", () => {
+          dialogTitle.textContent = button.dataset.title ?? ""
+          dialogProvider.textContent = button.dataset.provider ?? ""
+          dialogDate.textContent = button.dataset.date ?? ""
+          dialogImage.alt = button.dataset.title ?? ""
+          dialogImage.src = button.dataset.image ?? ""
+
+          const verification = button.dataset.verification ?? ""
+          dialogVerification.hidden = !verification
+          dialogVerification.href = verification
+          dialog.showModal()
+          document.body.style.overflow = "hidden"
+        })
+      })
+
+      const closeDialog = () => dialog.close()
+      dialog.querySelector<HTMLElement>("[data-dialog-close]")?.addEventListener("click", closeDialog)
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closeDialog()
+      })
+      dialog.addEventListener("close", () => {
+        document.body.style.overflow = ""
+        dialogImage.removeAttribute("src")
+      })
+    }
+
+    applyFilters()
+  }
+
+  document.addEventListener("astro:page-load", setupCertifications)
+  setupCertifications()
+</script>
+
+<style>
+  .certifications-page {
+    --cert-ink: #10233f;
+    --cert-blue: #1769aa;
+    --cert-sky: #5ca4d8;
+    --cert-gold: #d29a35;
+    --cert-paper: #f6f2e9;
+    min-height: 100vh;
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(23, 105, 170, 0.18);
+    border-radius: 2rem;
+    padding: clamp(2rem, 5vw, 4.75rem);
+    color: var(--cert-ink);
+    background:
+      linear-gradient(115deg, rgba(246, 242, 233, 0.98) 0%, rgba(241, 247, 250, 0.95) 64%, rgba(213, 232, 243, 0.96) 100%);
+    box-shadow: 0 28px 80px -48px rgba(16, 35, 63, 0.5);
+  }
+
+  .hero-grid::before,
+  .hero-grid::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .hero-grid::before {
+    width: 20rem;
+    height: 20rem;
+    right: -8rem;
+    top: -11rem;
+    border: 1px solid rgba(23, 105, 170, 0.22);
+    box-shadow: 0 0 0 3rem rgba(255, 255, 255, 0.18), 0 0 0 6rem rgba(23, 105, 170, 0.04);
+  }
+
+  .hero-grid::after {
+    width: 7rem;
+    height: 7rem;
+    right: 22%;
+    bottom: -5rem;
+    background: rgba(210, 154, 53, 0.18);
+    filter: blur(4px);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+    color: var(--cert-blue);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow span {
+    width: 2.25rem;
+    height: 2px;
+    background: var(--cert-gold);
+  }
+
+  h1 {
+    max-width: 13ch;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 760;
+    letter-spacing: -0.065em;
+    line-height: 0.92;
+  }
+
+  .stats {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-self: end;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: 0 18px 45px -32px rgba(16, 35, 63, 0.55);
+    backdrop-filter: blur(18px);
+  }
+
+  .stats div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column-reverse;
+    padding: 1rem;
+  }
+
+  .stats div + div { border-left: 1px solid rgba(16, 35, 63, 0.1); }
+  .stats dt { color: rgba(16, 35, 63, 0.62); font-size: 0.67rem; font-weight: 650; line-height: 1.2; text-transform: uppercase; }
+  .stats dd { margin-bottom: 0.2rem; color: var(--cert-blue); font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 760; line-height: 1; }
+
+  .filters-panel {
+    position: relative;
+    z-index: 2;
+    margin: 2rem 0;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 22px 60px -48px rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(20px);
+  }
+
+  .filters-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding: 0.25rem 0.25rem 1rem; }
+  .filters-kicker { color: rgb(15 23 42); font-size: 0.92rem; font-weight: 720; }
+
+  .filters-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 14rem)); gap: 0.75rem; }
+  .filters-grid label { display: grid; gap: 0.35rem; color: rgb(71 85 105); font-size: 0.7rem; font-weight: 700; }
+  .filters-grid select,
+  .filters-grid input {
+    width: 100%;
+    min-height: 2.8rem;
+    border: 1px solid rgb(203 213 225);
+    border-radius: 0.8rem;
+    padding: 0 0.85rem;
+    color: rgb(15 23 42);
+    background: rgba(248, 250, 252, 0.88);
+    font-size: 0.82rem;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+
+  .filters-grid select:focus,
+  .filters-grid input:focus { border-color: var(--cert-sky); background: white; box-shadow: 0 0 0 3px rgba(92, 164, 216, 0.18); }
+  .certificate-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .certificate-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 18px 45px -38px rgba(15, 23, 42, 0.5);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    transition-delay: calc(var(--card-index) * 12ms);
+  }
+
+  .certificate-card[hidden] { display: none; }
+  .certificate-card:hover { transform: translateY(-4px); border-color: rgba(23, 105, 170, 0.32); box-shadow: 0 26px 55px -36px rgba(16, 35, 63, 0.6); }
+  .certificate-preview { position: relative; display: grid; min-height: 13rem; place-items: center; overflow: hidden; border-bottom: 1px solid rgb(226 232 240); background: linear-gradient(145deg, #edf3f6, #dbe8ee); }
+  .certificate-preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16, 35, 63, 0.58), transparent 45%); opacity: 0; transition: opacity 200ms ease; }
+  .certificate-preview img { width: 100%; height: 100%; max-height: 15rem; object-fit: contain; transition: transform 350ms ease; }
+  .certificate-preview:hover img { transform: scale(1.025); }
+  .certificate-preview:hover::after,
+  .certificate-preview:focus-visible::after { opacity: 1; }
+  .preview-action { position: absolute; z-index: 1; bottom: 0.85rem; left: 0.85rem; display: flex; align-items: center; gap: 0.4rem; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; padding: 0.45rem 0.7rem; color: white; background: rgba(16, 35, 63, 0.76); font-size: 0.72rem; font-weight: 700; opacity: 0; transform: translateY(6px); transition: opacity 200ms ease, transform 200ms ease; backdrop-filter: blur(8px); }
+  .preview-action svg { width: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .certificate-preview:hover .preview-action,
+  .certificate-preview:focus-visible .preview-action { opacity: 1; transform: translateY(0); }
+
+  .certificate-body { display: flex; flex: 1; flex-direction: column; padding: 1rem; }
+  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .provider { color: var(--cert-blue); font-size: 0.68rem; font-weight: 760; letter-spacing: 0.07em; text-transform: uppercase; }
+  .year {
+    border: 1px solid hsl(var(--year-hue) 48% 72% / 0.55);
+    border-radius: 999px;
+    padding: 0.22rem 0.48rem;
+    color: hsl(var(--year-hue) 62% 28%);
+    background: hsl(var(--year-hue) 76% 91%);
+    font-size: 0.68rem;
+    font-weight: 760;
+  }
+  .certificate-body h2 { margin-top: 0.65rem; color: rgb(15 23 42); font-size: 1rem; font-weight: 710; line-height: 1.35; }
+  .date { margin-top: 0.45rem; color: rgb(100 116 139); font-size: 0.72rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 1rem; }
+  .tags span { border: 1px solid rgb(219 229 236); border-radius: 999px; padding: 0.28rem 0.55rem; color: rgb(71 85 105); background: rgb(247 250 252); font-size: 0.65rem; font-weight: 650; }
+
+  .empty-state { margin: 5rem auto; max-width: 32rem; text-align: center; }
+  .empty-state[hidden] { display: none; }
+  .empty-state svg { width: 3rem; margin: 0 auto 1rem; fill: none; stroke: var(--cert-sky); stroke-linecap: round; stroke-width: 1.3; }
+  .empty-state h2 { color: rgb(15 23 42); font-size: 1.25rem; font-weight: 730; }
+  .empty-state p { margin-top: 0.5rem; color: rgb(100 116 139); }
+
+  .certificate-dialog { width: min(94vw, 72rem); max-width: none; max-height: 92vh; overflow: visible; border: 0; border-radius: 1.5rem; padding: 0; color: rgb(15 23 42); background: transparent; }
+  .certificate-dialog::backdrop { background: rgba(7, 16, 29, 0.8); backdrop-filter: blur(9px); }
+  .dialog-shell { position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 1.5rem; background: #f2f5f7; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.42); }
+  .dialog-close { position: absolute; z-index: 3; top: 0.75rem; right: 0.75rem; display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; color: white; background: rgba(16, 35, 63, 0.78); backdrop-filter: blur(8px); }
+  .dialog-close svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
+  .dialog-image-shell { position: relative; display: grid; max-height: 72vh; min-height: 16rem; place-items: center; overflow: auto; background: #dbe5ea; }
+  .dialog-image-shell img { position: relative; z-index: 1; display: block; max-width: 100%; max-height: 72vh; object-fit: contain; }
+  .image-loader { position: absolute; width: 2.2rem; height: 2.2rem; border: 3px solid rgba(23, 105, 170, 0.18); border-top-color: var(--cert-blue); border-radius: 999px; animation: spin 800ms linear infinite; }
+  .dialog-image-shell img[src] + .image-loader { display: none; }
+  .dialog-info { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 1.25rem; background: white; }
+  .dialog-info p { color: var(--cert-blue); font-size: 0.67rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+  .dialog-info h2 { margin-top: 0.2rem; font-size: 1rem; font-weight: 720; line-height: 1.25; }
+  .dialog-info span { color: rgb(100 116 139); font-size: 0.72rem; }
+  .dialog-info a { display: flex; flex: 0 0 auto; align-items: center; gap: 0.4rem; border-radius: 999px; padding: 0.65rem 0.85rem; color: white; background: var(--cert-blue); font-size: 0.74rem; font-weight: 720; }
+  .dialog-info a[hidden] { display: none; }
+  .dialog-info a svg { width: 1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (min-width: 640px) {
+    .filters-panel { padding: 1.25rem; }
+    .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(22rem, 0.75fr); align-items: end; }
+    .certificate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1280px) {
+    .certificate-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 639px) {
+    .stats div { padding: 0.8rem 0.65rem; }
+    .filters-heading { align-items: center; }
+    .dialog-info { align-items: flex-start; flex-direction: column; }
+    .dialog-info a { width: 100%; justify-content: center; }
+  }
+
+  :global(.dark) .hero-grid { border-color: rgba(92, 164, 216, 0.2); color: #e8f2f8; background: linear-gradient(125deg, rgba(15, 29, 47, 0.98), rgba(18, 43, 65, 0.96) 68%, rgba(35, 67, 85, 0.98)); }
+  :global(.dark) .stats { border-color: rgba(255, 255, 255, 0.08); background: rgba(6, 17, 29, 0.38); }
+  :global(.dark) .stats div + div { border-color: rgba(255, 255, 255, 0.08); }
+  :global(.dark) .stats dt { color: rgba(225, 237, 245, 0.6); }
+  :global(.dark) .stats dd { color: #8cc6ec; }
+  :global(.dark) .filters-panel,
+  :global(.dark) .certificate-card { border-color: rgb(51 65 85); background: rgba(15, 23, 42, 0.88); }
+  :global(.dark) .filters-kicker,
+  :global(.dark) .certificate-body h2,
+  :global(.dark) .empty-state h2 { color: rgb(241 245 249); }
+  :global(.dark) .filters-grid label,
+  :global(.dark) .date,
+  :global(.dark) .empty-state p { color: rgb(148 163 184); }
+  :global(.dark) .filters-grid select,
+  :global(.dark) .filters-grid input { border-color: rgb(71 85 105); color: rgb(226 232 240); background: rgba(30, 41, 59, 0.9); }
+  :global(.dark) .filters-grid select:focus,
+  :global(.dark) .filters-grid input:focus { background: rgb(30 41 59); }
+  :global(.dark) .certificate-preview { border-color: rgb(51 65 85); background: linear-gradient(145deg, #1f3343, #122431); }
+  :global(.dark) .provider { color: #8cc6ec; }
+  :global(.dark) .year {
+    border-color: hsl(var(--year-hue) 60% 58% / 0.28);
+    color: hsl(var(--year-hue) 78% 76%);
+    background: hsl(var(--year-hue) 58% 45% / 0.17);
+  }
+  :global(.dark) .tags span { border-color: rgb(51 65 85); color: rgb(203 213 225); background: rgb(30 41 59); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .certificate-card,
+    .certificate-preview img,
+    .preview-action { transition: none; }
+    .image-loader { animation: none; }
+  }
+</style>

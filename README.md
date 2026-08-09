@@ -63,6 +63,13 @@ Alternativa sin tocar policies: usar `pnpm.cmd` / `npm.cmd`.
 pnpm dev      # servidor de desarrollo
 pnpm build    # type-check + build a /dist
 pnpm preview  # servir /dist localmente
+pnpm certifications:build # actualizar inventario e imágenes de certificados
+```
+
+El generador de certificaciones copia los PDF a `~/Documents/Certificados`, crea miniaturas e imágenes WebP optimizadas y actualiza los datos de la página. Para usar otro inventario CSV:
+
+```bash
+CERTIFICATES_CSV=/ruta/al/inventario.csv pnpm certifications:build
 ```
 
 ## Estructura del proyecto
