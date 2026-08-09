@@ -2,6 +2,7 @@
 import { getI18n } from "@/i18n"
 import type { Lang } from "@/i18n"
 import Badge from "@/components/Badge.astro"
+import GitHubIcon from "@/components/icons/GitHub.astro"
 import LinkedInIcon from "@/components/icons/LinkedIn.astro"
 import MailIcon from "@/components/icons/Mail.astro"
 import SocialPill from "@/components/SocialPill.astro"
@@ -41,6 +42,10 @@ const text = getI18n(lang).hero
       <SocialPill href="https://linkedin.com/in/guillermo-teijeiro-7781a232">
         <LinkedInIcon class="size-4" />
         LinkedIn
+      </SocialPill>
+      <SocialPill href="https://github.com/gteijeiro">
+        <GitHubIcon class="size-4" />
+        GitHub
       </SocialPill>
     </nav>
   </div>
