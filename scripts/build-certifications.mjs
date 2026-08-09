@@ -167,6 +167,8 @@ const excludedCertificateTitles = new Set([
   "Introduction to 2D Game Programming with XNA",
   "Introduction to NServiceBus",
   "Orchard Fundamentals",
+  "Sample course",
+  "Desarrollador Cinco Estrellas 2005 - Programador 2 estrellas",
   "Telerik Reporting Fundamentals",
   "TPL Async",
   "Windows Server AppFabric Cache",

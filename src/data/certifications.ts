@@ -778,19 +778,6 @@ export const certifications: Certification[] = [
     "image": "/certifications/full/c-generics-3e1d6813.webp"
   },
   {
-    "id": "sample-course-243b4075",
-    "title": "Sample course",
-    "provider": "Pluralsight",
-    "category": "development",
-    "topic": "software-engineering",
-    "date": "2015-11-18",
-    "year": 2015,
-    "sortDate": "2015-11-18",
-    "verificationUrl": "https://app.pluralsight.com/library/courses/b386d5b2-e38c-4e01-8e27-398614206b7c",
-    "thumbnail": "/certifications/thumbnails/sample-course-243b4075.webp",
-    "image": "/certifications/full/sample-course-243b4075.webp"
-  },
-  {
     "id": "net-reflector-by-example-d48ed1fd",
     "title": ".NET Reflector by Example",
     "provider": "Pluralsight",
@@ -1296,19 +1283,6 @@ export const certifications: Certification[] = [
     "verificationUrl": "",
     "thumbnail": "/certifications/thumbnails/windows-7-segunda-fase-1c3f4f4b.webp",
     "image": "/certifications/full/windows-7-segunda-fase-1c3f4f4b.webp"
-  },
-  {
-    "id": "desarrollador-cinco-estrellas-2005-programador-2-estrellas-4ead3a03",
-    "title": "Desarrollador Cinco Estrellas 2005 - Programador 2 estrellas",
-    "provider": "Microsoft",
-    "category": "development",
-    "topic": "software-engineering",
-    "date": "2011-04-30",
-    "year": 2011,
-    "sortDate": "2011-04-30",
-    "verificationUrl": "",
-    "thumbnail": "/certifications/thumbnails/desarrollador-cinco-estrellas-2005-programador-2-estrellas-4ead3a03.webp",
-    "image": "/certifications/full/desarrollador-cinco-estrellas-2005-programador-2-estrellas-4ead3a03.webp"
   },
   {
     "id": "administrador-de-base-de-datos-sql-server-2005-6f62ae84",

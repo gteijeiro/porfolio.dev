@@ -158,7 +158,7 @@ export const es = {
   projects: {
     groups: {
       own: {
-        title: "Proyectos propios",
+        title: "Iniciativas personales",
         description: "Herramientas y productos creados por iniciativa personal.",
       },
       work: {
