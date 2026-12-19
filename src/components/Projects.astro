@@ -447,7 +447,7 @@ const groups = [
             const projectDescription = projectItems[id].description
             const projectExcerpt = getExcerpt(projectDescription, 170)
             const imageStyle = imageClass ?? "object-center"
-            const aiBadge = item.builtWithAI && (lang === "es" ? "100 % con IA" : "100% AI-built")
+            const aiBadge = item.builtWithAI && (lang === "es" ? "100% IA" : "100% AI")
             const repositoryLinks = repositories ?? (github ? [{ label: "Code", href: github }] : [])
             const visibleTags = tags.slice(0, 6)
             const hiddenTags = tags.length - visibleTags.length
@@ -644,18 +644,17 @@ const groups = [
   }
   .app-preview img { filter: drop-shadow(0 4px 7px #0005); }
   .ai-badge {
-    display: inline-block;
-    margin-inline-start: .4rem;
-    padding: .2rem .55rem;
-    border-radius: 1rem;
-    background: #99f6e4;
-    color: #134e4a;
-    font-weight: 700;
-    font-size: .72rem;
-    line-height: 1.3;
-    vertical-align: middle;
+    display: block;
+    margin-top: .2rem;
+    color: #0f766e;
+    font-weight: 600;
+    font-size: .6875rem;
+    letter-spacing: .05em;
+    line-height: 1rem;
     white-space: nowrap;
   }
+  :global(.dark) .ai-badge { color: #5eead4; }
+  .project-title:has(.ai-badge) { display: block; }
   .project-title {
     display: -webkit-box;
     -webkit-line-clamp: 2;
