@@ -446,7 +446,7 @@ const groups = [
             const projectTitle = projectItems[id].title
             const projectDescription = projectItems[id].description
             const projectExcerpt = getExcerpt(projectDescription, 170)
-            const imageStyle = imageClass ?? "object-center"
+            const imageStyle = imageClass ?? (item.demoImage ? "object-top" : "object-center")
             const aiBadge = item.builtWithAI && (lang === "es" ? "100% IA" : "100% AI")
             const repositoryLinks = repositories ?? (github ? [{ label: "Code", href: github }] : [])
             const visibleTags = tags.slice(0, 6)
@@ -460,10 +460,10 @@ const groups = [
                   class="h-full w-full min-h-[440px] md:min-h-[470px] text-left rounded-2xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/50 backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col"
                 >
                   <div class="w-full overflow-hidden rounded-t-2xl reveal-child" style="--reveal-delay: 0ms;">
-                    <div class={item.demoImage ? "app-preview" : "aspect-video w-full bg-white/40 dark:bg-gray-900/40"}>
+                    <div class="aspect-video w-full bg-white/40 dark:bg-gray-900/40">
                       <img
                         alt={projectTitle}
-                        class={`w-full h-full ${item.demoImage ? "object-contain" : "object-cover"} ${imageStyle}`}
+                        class={`w-full h-full object-cover ${imageStyle}`}
                         loading="lazy"
                         decoding="async"
                         width="1200"
@@ -637,12 +637,6 @@ const groups = [
 </script>
 
 <style>
-  .app-preview {
-    aspect-ratio: 3 / 2;
-    padding: 3%;
-    background: radial-gradient(ellipse at 50% 0%, #395669, #101c2a 85%);
-  }
-  .app-preview img { filter: drop-shadow(0 4px 7px #0005); }
   .ai-badge {
     display: block;
     margin-top: .2rem;
