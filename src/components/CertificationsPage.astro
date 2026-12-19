@@ -144,7 +144,10 @@ const getCredentialBadge = (id: string) => {
     <div class="certificate-grid" data-certification-grid>
       {localizedCertifications.map((certificate, index) => (
         <article
-          class="certificate-card reveal"
+          class:list={["certificate-card reveal", {
+            "certificate-track": certificate.credentialType === "track" || tracks.has(certificate.id),
+            "certificate-award": certificate.credentialType === "certification",
+          }]}
           data-certification-card
           data-id={certificate.id}
           data-title={certificate.displayTitle}
@@ -206,7 +209,6 @@ const getCredentialBadge = (id: string) => {
               <span>{copy.categories[certificate.category]}</span>
               <span>{copy.topics[certificate.topic]}</span>
             </div>
-            {certificate.downloadUrl && <a class="certificate-download" href={certificate.downloadUrl} target="_blank" rel="noopener noreferrer">{lang === 'es' ? 'Descargar certificado original' : 'Download original certificate'}</a>}
           </div>
         </article>
       ))}
@@ -566,7 +568,6 @@ const getCredentialBadge = (id: string) => {
   .credential-badge.credential-special { border-color: #b77918; background: #fef3c7; color: #713f12; }
   :global(.dark) .credential-badge { background: #1e293b; border-color: #475569; color: #cbd5e1; }
   :global(.dark) .credential-badge.credential-special { background: #f4cf82; border-color: #f4cf82; color: #422006; }
-  .certificate-download { margin-top: 0.75rem; font-size: 0.75rem; text-decoration: underline; color: inherit; }
   .empty-state[hidden] { display: none; }
   .empty-state svg { width: 3rem; margin: 0 auto 1rem; fill: none; stroke: var(--cert-sky); stroke-linecap: round; stroke-width: 1.3; }
   .empty-state h2 { color: rgb(15 23 42); font-size: 1.25rem; font-weight: 730; }
@@ -620,6 +621,10 @@ const getCredentialBadge = (id: string) => {
   :global(.dark) .stats dd { color: #8cc6ec; }
   :global(.dark) .filters-panel { border-color: rgb(51 65 85); background: rgba(15, 23, 42, 0.88); }
   :global(.dark) .certificate-card { border-color: hsl(var(--provider-hue) 48% 54% / 0.28); background: rgba(15, 23, 42, 0.88); }
+  .certificate-card.certificate-track { background: linear-gradient(145deg, #fff9e8, #f1e3bc); }
+  .certificate-card.certificate-award { background: linear-gradient(145deg, #f8fafc, #dce2e8); }
+  :global(.dark) .certificate-card.certificate-track { background: linear-gradient(145deg, #302919, #211e17); }
+  :global(.dark) .certificate-card.certificate-award { background: linear-gradient(145deg, #343b45, #222831); }
   :global(.dark) .filters-kicker,
   :global(.dark) .certificate-body h2,
   :global(.dark) .empty-state h2 { color: rgb(241 245 249); }
