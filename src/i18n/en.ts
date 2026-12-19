@@ -1,7 +1,7 @@
 export const en = {
   layout: {
     titleHome:
-      "Guillermo Teijeiro Portfolio - Freelance Senior Software Engineer with more than 15 years of experience.",
+      "Guillermo Teijeiro Portfolio - Senior Software Engineer with more than 15 years of experience.",
     titleCertifications: "Guillermo Teijeiro's Certifications",
     descriptionCertifications:
       "Guillermo Teijeiro's professional certifications, organized by date, category, and topic.",
@@ -82,14 +82,14 @@ export const en = {
   hero: {
     badge: "Open to remote opportunities",
     intro: "",
-    role: "Freelance Senior Software Engineer",
+    role: "Senior Software Engineer",
     location:
       " with more than 15 years of experience helping turn business problems into scalable, maintainable software solutions focused on delivering value.",
     contact: "Contact me",
   },
   about: {
     paragraphs: [
-      "I am Guillermo Teijeiro, a Freelance Senior Software Engineer with more than 15 years of experience helping turn business problems into scalable, maintainable software solutions focused on delivering value.",
+      "I am Guillermo Teijeiro, a Senior Software Engineer with more than 15 years of experience helping turn business problems into scalable, maintainable software solutions focused on delivering value.",
       "My interest in programming began at university, when I first encountered C++. What started as a course became a vocation and, over time, a professional career focused on building software that creates real value.",
       "Throughout my career, I have specialized primarily in the .NET ecosystem, contributing to the design, development, and evolution of enterprise applications, APIs, web platforms, and highly complex systems. My focus has always been on creating stable, scalable, and maintainable solutions, understanding that a project's success depends not only on whether the code works, but also on whether it can evolve alongside the business over time.",
       "Over the past year, I have extensively incorporated AI-assisted development tools into the way I work. Combined with the experience and knowledge gained from more than 15 years of building software primarily in the .NET ecosystem, these tools have significantly enhanced my ability to design, develop, and maintain solutions, allowing me to adapt more quickly to different technologies, frameworks, and ecosystems according to each project's needs.",

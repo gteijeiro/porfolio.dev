@@ -1,7 +1,7 @@
 export const es = {
   layout: {
     titleHome:
-      "Porfolio de Guillermo Teijeiro - Senior Software Engineer Freelancer con más de 15 años de experiencia.",
+      "Porfolio de Guillermo Teijeiro - Senior Software Engineer con más de 15 años de experiencia.",
     titleCertifications: "Certificaciones de Guillermo Teijeiro",
     descriptionCertifications:
       "Certificaciones profesionales de Guillermo Teijeiro, organizadas por fecha, categoría y tema.",
@@ -82,14 +82,14 @@ export const es = {
   hero: {
     badge: "Disponible para oportunidades remotas",
     intro: "",
-    role: "Senior Software Engineer Freelancer",
+    role: "Senior Software Engineer",
     location:
       " con más de 15 años de experiencia ayudando a transformar problemas de negocio en soluciones de software escalables, mantenibles y orientadas a generar valor.",
     contact: "Contáctame",
   },
   about: {
     paragraphs: [
-      "Soy Guillermo Teijeiro, Senior Software Engineer Freelancer con más de 15 años de experiencia ayudando a transformar problemas de negocio en soluciones de software escalables, mantenibles y orientadas a generar valor.",
+      "Soy Guillermo Teijeiro, Senior Software Engineer con más de 15 años de experiencia ayudando a transformar problemas de negocio en soluciones de software escalables, mantenibles y orientadas a generar valor.",
       "Mi interés por la programación comenzó en la universidad, cuando tuve mi primer contacto con C++. Lo que inicialmente fue una materia terminó convirtiéndose en una vocación y, con el tiempo, en una carrera profesional enfocada en construir software que genere valor real.",
       "A lo largo de mi trayectoria me especialicé principalmente en el ecosistema .NET, participando en el diseño, desarrollo y evolución de aplicaciones empresariales, APIs, plataformas web y sistemas de alta complejidad. Mi enfoque siempre estuvo en crear soluciones estables, escalables y fáciles de mantener, entendiendo que el éxito de un proyecto no depende únicamente de que el código funcione, sino de que pueda evolucionar junto con el negocio a lo largo del tiempo.",
       "En el último año incorporé de forma intensiva herramientas de desarrollo asistidas por inteligencia artificial a mi forma de trabajar. Gracias a ellas, sumadas a la experiencia y los conocimientos adquiridos durante más de 15 años desarrollando software principalmente sobre el ecosistema .NET, logré potenciar significativamente mi capacidad para diseñar, desarrollar y mantener soluciones, adaptándome con mayor rapidez a diferentes tecnologías, frameworks y ecosistemas según las necesidades de cada proyecto.",
