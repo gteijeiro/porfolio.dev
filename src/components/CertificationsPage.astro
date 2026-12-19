@@ -621,10 +621,6 @@ const getCredentialBadge = (id: string) => {
   :global(.dark) .stats dd { color: #8cc6ec; }
   :global(.dark) .filters-panel { border-color: rgb(51 65 85); background: rgba(15, 23, 42, 0.88); }
   :global(.dark) .certificate-card { border-color: hsl(var(--provider-hue) 48% 54% / 0.28); background: rgba(15, 23, 42, 0.88); }
-  .certificate-card.certificate-track { background: linear-gradient(145deg, #fff9e8, #f1e3bc); }
-  .certificate-card.certificate-award { background: linear-gradient(145deg, #f8fafc, #dce2e8); }
-  :global(.dark) .certificate-card.certificate-track { background: linear-gradient(145deg, #302919, #211e17); }
-  :global(.dark) .certificate-card.certificate-award { background: linear-gradient(145deg, #343b45, #222831); }
   :global(.dark) .filters-kicker,
   :global(.dark) .certificate-body h2,
   :global(.dark) .empty-state h2 { color: rgb(241 245 249); }
@@ -636,6 +632,10 @@ const getCredentialBadge = (id: string) => {
   :global(.dark) .filters-grid select:focus,
   :global(.dark) .filters-grid input:focus { background: rgb(30 41 59); }
   :global(.dark) .certificate-preview { border-color: rgb(51 65 85); background: linear-gradient(145deg, hsl(var(--provider-hue) 28% 20%), hsl(var(--provider-hue) 30% 12%)); }
+  .certificate-track .certificate-preview { background: linear-gradient(145deg, #f6df9d, #d7b563); }
+  .certificate-award .certificate-preview { background: linear-gradient(145deg, #e8edf2, #bcc5ce); }
+  :global(.dark) .certificate-track .certificate-preview { background: linear-gradient(145deg, #786137, #4e3f25); }
+  :global(.dark) .certificate-award .certificate-preview { background: linear-gradient(145deg, #727d89, #46515f); }
   :global(.dark) .provider { color: hsl(var(--provider-hue) 72% 72%); }
   :global(.dark) .year {
     border-color: hsl(var(--year-hue) 60% 58% / 0.28);
