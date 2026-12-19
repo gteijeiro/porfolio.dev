@@ -194,10 +194,15 @@ const getCredentialBadge = (id: string) => {
                 </span>
               )}
             </div>
+            <div class="credential-kind">
+              <span class:list={["credential-badge", { "credential-special": Boolean(getCredentialBadge(certificate.id) || ['track', 'certification'].includes(certificate.credentialType ?? '')) }]}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /></svg>
+                {getCredentialBadge(certificate.id) ?? (certificate.credentialType === 'track' ? (lang === 'es' ? 'Trayecto de cursos' : 'Course track') : certificate.credentialType === 'certification' ? (lang === 'es' ? 'Certificación' : 'Certification') : (lang === 'es' ? 'Curso' : 'Course'))}
+              </span>
+            </div>
             <h2 title={certificate.displayTitle}>{certificate.displayTitle}</h2>
             <p class="date">{copy.issued}: {formatDate(certificate.date)}</p>
             <div class="tags">
-              {(getCredentialBadge(certificate.id) || certificate.credentialType === 'track' || certificate.credentialType === 'certification') && <span class="credential-badge">{getCredentialBadge(certificate.id) ?? (certificate.credentialType === 'track' ? (lang === 'es' ? 'Trayecto de cursos' : 'Course track') : (lang === 'es' ? 'Certificación' : 'Certification'))}</span>}
               <span>{copy.categories[certificate.category]}</span>
               <span>{copy.topics[certificate.topic]}</span>
             </div>
@@ -555,7 +560,12 @@ const getCredentialBadge = (id: string) => {
   .tags span { border: 1px solid rgb(219 229 236); border-radius: 999px; padding: 0.28rem 0.55rem; color: rgb(71 85 105); background: rgb(247 250 252); font-size: 0.65rem; font-weight: 650; }
 
   .empty-state { margin: 5rem auto; max-width: 32rem; text-align: center; }
-  .tags .credential-badge { border-color: #b98b38; font-weight: 800; }
+  .credential-kind { min-height: 2.35rem; padding-top: 0.7rem; }
+  .credential-badge { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid #cbd5e1; border-radius: 0.45rem; padding: 0.3rem 0.55rem; background: #f1f5f9; color: #475569; font-size: 0.72rem; font-weight: 750; }
+  .credential-badge svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+  .credential-badge.credential-special { border-color: #b77918; background: #fef3c7; color: #713f12; }
+  :global(.dark) .credential-badge { background: #1e293b; border-color: #475569; color: #cbd5e1; }
+  :global(.dark) .credential-badge.credential-special { background: #f4cf82; border-color: #f4cf82; color: #422006; }
   .certificate-download { margin-top: 0.75rem; font-size: 0.75rem; text-decoration: underline; color: inherit; }
   .empty-state[hidden] { display: none; }
   .empty-state svg { width: 3rem; margin: 0 auto 1rem; fill: none; stroke: var(--cert-sky); stroke-linecap: round; stroke-width: 1.3; }
