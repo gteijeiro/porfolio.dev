@@ -273,7 +273,7 @@ export const es = {
         description: "Proyecto de uso interno para AESA, una empresa de YPF. Participé como Desarrollador Senior a través de SHIFTA en una solución para calcular y verificar costos asociados a los empleados. Labor automatiza flujos mensuales mediante la validación de datos, la aplicación de reglas de negocio y el procesamiento de cálculos sobre grandes volúmenes de datos. La solución se construyó con .NET Core 8, Entity Framework y SQL en el backend, React y Next.js en el frontend, bajo una arquitectura de microservicios. La seguridad se implementó con Microsoft Entra y JWT. También se utilizaron Quartz y xUnit, con configuración, despliegue y monitoreo en Azure.",
       },
       galiciaSeguros: {
-        title: "Galicia Seguros · Siniestros e innovación",
+        title: "Galicia Seguros · Siniestros",
         description: "Participé como Desarrollador Senior a través de SHIFTA en distintos proyectos de Galicia Seguros, principalmente en el backend de los servicios de infraestructura del área de siniestros. Trabajé en soluciones con arquitectura de microservicios, utilizando .NET 8 y .NET 10, integración de seguridad con Microsoft Entra y pruebas con xUnit. El ecosistema de los proyectos incluía React, Next.js, Node.js y TypeScript, junto con Oracle y SQL. También se utilizaron Entity Framework, MongoDB, Redis y MediatR en los servicios. Además, participé en la creación de proyectos de innovación basados en eventos e integraciones mediante webhooks, colaborando con equipos ágiles multidisciplinarios.",
       },
       filesTools: {

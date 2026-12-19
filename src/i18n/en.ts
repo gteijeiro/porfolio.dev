@@ -271,7 +271,7 @@ export const en = {
         description: "Internal project for AESA, a YPF company. I contributed as a Senior Developer through SHIFTA to a solution for calculating and verifying employee-related costs. Labor automates monthly workflows through data validation, business rules, and calculations across large volumes of data. The solution was built with .NET Core 8, Entity Framework, and SQL for the backend, React and Next.js for the frontend, following a microservices architecture. Security was implemented with Microsoft Entra and JWT. The stack also included Quartz and xUnit, with configuration, deployment, and monitoring on Azure.",
       },
       galiciaSeguros: {
-        title: "Galicia Seguros · Claims and Innovation",
+        title: "Galicia Seguros · Claims",
         description: "Contributed as a Senior Developer through SHIFTA to several projects at Galicia Seguros, primarily working on the backend of infrastructure services for the claims area. Worked on microservices-based solutions using .NET 8 and .NET 10, Microsoft Entra for security integration, and xUnit for testing. The project ecosystem included React, Next.js, Node.js, and TypeScript, alongside Oracle and SQL. Services also used Entity Framework, MongoDB, Redis, and MediatR. Additionally, I helped create event-driven innovation projects and webhook integrations, collaborating with multidisciplinary agile teams.",
       },
       filesTools: {
