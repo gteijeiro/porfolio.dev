@@ -85,6 +85,7 @@ type ProjectMeta = {
   image: string
   tags: TagKey[]
   imageClass?: string
+  builtWithAI?: boolean
 }
 
 const TAGS = {
@@ -101,6 +102,17 @@ const TAGS = {
   AFIP: { class: "bg-sky-700 text-white", icon: AFIP },
   CONSOLA: { class: "bg-zinc-800 text-white", icon: Consola },
   OPEN_SOURCE: { class: "bg-indigo-700 text-white", icon: OpenSource },
+  FLUTTER: { class: "bg-sky-800 text-white", icon: Script },
+  DART: { class: "bg-sky-800 text-white", icon: Script },
+  MDNS: { class: "bg-sky-800 text-white", icon: WebServices },
+  PYSIDE6: { class: "bg-teal-800 text-white", icon: Script },
+  FFMPEG: { class: "bg-teal-800 text-white", icon: Script },
+  ONVIF: { class: "bg-teal-800 text-white", icon: WebServices },
+  RTSP: { class: "bg-teal-800 text-white", icon: WebServices },
+  SWIFT: { class: "bg-slate-800 text-white", icon: Script },
+  SWIFTUI: { class: "bg-slate-800 text-white", icon: Script },
+  WIDGETKIT: { class: "bg-slate-800 text-white", icon: Script },
+  WEBKIT: { class: "bg-slate-800 text-white", icon: Script },
   OCR: { class: "bg-fuchsia-700 text-white", icon: OCR },
   TESSERACT: { class: "bg-slate-700 text-white", icon: Tesseract },
   TELEGRAM: { class: "bg-sky-600 text-white", icon: Telegram },
@@ -173,22 +185,25 @@ const PROJECTS_OWN: ProjectMeta[] = [
     id: "lanLink",
     link: "",
     github: "https://github.com/gteijeiro/lanlink",
-    image: "/projects/noimage.webp",
-    tags: ["OPEN_SOURCE"],
+    image: "/projects/lanlink.webp",
+    builtWithAI: true,
+    tags: ["FLUTTER","DART","MDNS","OPEN_SOURCE"],
   },
   {
     id: "cameraViewer",
     link: "",
     github: "https://github.com/gteijeiro/visor-de-camaras",
-    image: "/projects/noimage.webp",
-    tags: ["PYTHON", "OPEN_SOURCE"],
+    image: "/projects/cameras.webp",
+    builtWithAI: true,
+    tags: ["PYTHON","PYSIDE6","FFMPEG","ONVIF","RTSP","OPEN_SOURCE"],
   },
   {
     id: "mobileUsage",
     link: "",
     github: "https://github.com/gteijeiro/mi-consumo-movil",
-    image: "/projects/noimage.webp",
-    tags: ["OPEN_SOURCE"],
+    image: "/projects/mobile.webp",
+    builtWithAI: true,
+    tags: ["SWIFT","SWIFTUI","WIDGETKIT","WEBKIT","OPEN_SOURCE"],
   },
   {
     id: "llmExtraction",
@@ -434,6 +449,7 @@ const groups = [
             const projectDescription = projectItems[id].description
             const projectExcerpt = getExcerpt(projectDescription, 170)
             const imageStyle = imageClass ?? "object-center"
+            const aiBadge = item.builtWithAI && (lang === "es" ? "100 % con IA" : "100% AI-built")
             const repositoryLinks = repositories ?? (github ? [{ label: "Code", href: github }] : [])
             const visibleTags = tags.slice(0, 6)
             const hiddenTags = tags.length - visibleTags.length
@@ -449,7 +465,7 @@ const groups = [
                     <div class="aspect-video w-full bg-white/40 dark:bg-gray-900/40">
                       <img
                         alt={projectTitle}
-                        class={`w-full h-full object-cover ${imageStyle}`}
+                        class={`w-full h-full ${item.builtWithAI ? "object-contain bg-slate-950" : "object-cover"} ${imageStyle}`}
                         loading="lazy"
                         decoding="async"
                         width="1200"
@@ -462,6 +478,7 @@ const groups = [
                     <div class="reveal-child project-summary" style="--reveal-delay: 80ms;">
                       <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 project-title">
                         {projectTitle}
+                        {aiBadge && <span class="ai-badge">{aiBadge}</span>}
                       </h4>
                       <p
                         class="mt-2 text-sm text-gray-600 dark:text-gray-400 project-desc"
@@ -512,7 +529,7 @@ const groups = [
                         <div class="aspect-video w-full bg-white/40 dark:bg-gray-900/40">
                           <img
                             alt={projectTitle}
-                            class={`w-full h-full object-cover ${imageStyle}`}
+                            class={item.builtWithAI ? "w-full h-full object-contain bg-slate-950" : `w-full h-full object-cover ${imageStyle}`}
                             loading="lazy"
                             decoding="async"
                             width="1200"
@@ -522,7 +539,7 @@ const groups = [
                         </div>
                       </div>
                       <div>
-                        <h4 class="text-2xl font-semibold">{projectTitle}</h4>
+                        <h4 class="text-2xl font-semibold">{projectTitle} {aiBadge && <span class="ai-badge">{aiBadge}</span>}</h4>
                         <p class="mt-3 text-gray-700 dark:text-gray-300">{projectDescription}</p>
                       </div>
                     </div>
@@ -621,6 +638,19 @@ const groups = [
 </script>
 
 <style>
+  .ai-badge {
+    display: inline-block;
+    margin-inline-start: .4rem;
+    padding: .2rem .55rem;
+    border-radius: 1rem;
+    background: #99f6e4;
+    color: #134e4a;
+    font-weight: 700;
+    font-size: .72rem;
+    line-height: 1.3;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
   .project-title {
     display: -webkit-box;
     -webkit-line-clamp: 2;
