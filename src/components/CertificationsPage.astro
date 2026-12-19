@@ -1,5 +1,6 @@
 ---
 import { certifications } from "@/data/certifications"
+import { certificationTracks } from "@/data/certificationTracks"
 import { getI18n } from "@/i18n"
 import { getCertificationTitle } from "@/i18n/certificationTitles"
 import type { Lang } from "@/i18n"
@@ -59,25 +60,21 @@ const localizedCertifications = certifications.map((certificate) => ({
   ...certificate,
   displayTitle: getCertificationTitle(lang, certificate.id, certificate.title),
 }))
-const tracks = new Set([
-  'datacamp-fundamentos-de-programacion-en-python',
-  'datacamp-fundamentos-de-ia',
-  'datacamp-profesional-en-alfabetizacion-de-datos',
-  'datacamp-ingeniero-asociado-de-ia-para-desarrolladores',
-  'datacamp-fundamentos-de-github-copilot-gh-300',
-])
-const pythonCourseIds = [
-  'datacamp-introduction-to-python-for-developers',
-  'datacamp-intermediate-python-for-developers',
-  'datacamp-python-toolbox',
-  'datacamp-data-types-in-python',
-]
-const pythonCourses = pythonCourseIds.map(id => localizedCertifications.find(item => item.id === id)).filter(Boolean)
+const tracks = new Set(Object.keys(certificationTracks))
+const trackGroups = Object.entries(certificationTracks).map(([id, track]) => ({
+  id,
+  url: track.url,
+  courses: track.courseIds.map(courseId => {
+    const course = localizedCertifications.find(item => item.id === courseId)
+    if (!course) throw new Error(`Missing track course: ${courseId}`)
+    return course
+  }),
+}))
 const getCredentialBadge = (id: string) => {
-  if (id === 'datacamp-fundamentos-de-programacion-en-python') {
-    return lang === 'es' ? 'Trayecto · 4 cursos' : 'Track · 4 courses'
+  const track = certificationTracks[id]
+  if (track) {
+    return lang === 'es' ? `Programa · ${track.courseIds.length} cursos` : `Program · ${track.courseIds.length} courses`
   }
-  if (tracks.has(id)) return lang === 'es' ? 'Trayecto de cursos' : 'Course track'
   if (['datacamp-ai-fundamentals', 'datacamp-data-literacy'].includes(id)) {
     return lang === 'es' ? 'Certificación' : 'Certification'
   }
@@ -256,10 +253,12 @@ const getCredentialBadge = (id: string) => {
           </svg>
         </a>
       </div>
-      <details class="track-courses" data-track-courses hidden>
-        <summary>{lang === 'es' ? 'Ver los 4 cursos incluidos' : 'View the 4 included courses'}</summary>
+      {trackGroups.map(track => (
+      <details class="track-courses" data-track-courses={track.id} hidden>
+        <summary>{lang === 'es' ? `Ver los ${track.courses.length} cursos incluidos` : `View the ${track.courses.length} included courses`}</summary>
+        <a class="track-source" href={track.url} target="_blank" rel="noreferrer">{lang === 'es' ? 'Plan actual en DataCamp' : 'Current DataCamp curriculum'}</a>
         <div class="track-course-grid">
-          {pythonCourses.map(course => course && (
+          {track.courses.map(course => (
             <button type="button" data-open-track-course={course.id}>
               <img src={course.thumbnail} alt="" width="360" height="254" loading="lazy" />
               <span>{course.displayTitle}</span>
@@ -267,6 +266,7 @@ const getCredentialBadge = (id: string) => {
           ))}
         </div>
       </details>
+      ))}
     </div>
   </dialog>
 </main>
@@ -328,9 +328,9 @@ const getCredentialBadge = (id: string) => {
     if (dialog && dialogImage && dialogTitle && dialogProvider && dialogDate && dialogVerification) {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
       const shell = dialog.querySelector<HTMLElement>('.dialog-shell')
-      const courseDetails = dialog.querySelector<HTMLDetailsElement>('[data-track-courses]')
+      const courseGroups = dialog.querySelectorAll<HTMLDetailsElement>('[data-track-courses]')
       let expansion: Animation | undefined
-      courseDetails?.querySelector('summary')?.addEventListener('click', (event) => {
+      courseGroups.forEach(courseDetails => courseDetails.querySelector('summary')?.addEventListener('click', (event) => {
         if (reducedMotion.matches) return
         event.preventDefault()
         const startHeight = courseDetails.getBoundingClientRect().height
@@ -349,18 +349,17 @@ const getCredentialBadge = (id: string) => {
           courseDetails.style.overflow = ''
           expansion = undefined
         }
-      })
+      }))
       document.querySelectorAll<HTMLButtonElement>("[data-open-certificate]").forEach((button) => {
         button.addEventListener("click", () => {
           expansion?.cancel()
           expansion = undefined
-          if (courseDetails) courseDetails.style.overflow = ''
           dialog.dataset.kind = button.dataset.kind ?? 'course'
-          const courseList = dialog.querySelector<HTMLDetailsElement>('[data-track-courses]')
-          if (courseList) {
-            courseList.hidden = button.dataset.certificateId !== 'datacamp-fundamentos-de-programacion-en-python'
+          courseGroups.forEach(courseList => {
+            courseList.style.overflow = ''
+            courseList.hidden = button.dataset.certificateId !== courseList.dataset.trackCourses
             courseList.open = false
-          }
+          })
           dialogTitle.textContent = button.dataset.title ?? ""
           dialogProvider.textContent = button.dataset.provider ?? ""
           dialogDate.textContent = button.dataset.date ?? ""
@@ -636,6 +635,8 @@ const getCredentialBadge = (id: string) => {
   .credential-badge.credential-special { border-color: #b77918; background: #fef3c7; color: #713f12; }
   :global(.dark) .credential-badge { background: #1e293b; border-color: #475569; color: #cbd5e1; }
   :global(.dark) .credential-badge.credential-special { background: #f4cf82; border-color: #f4cf82; color: #422006; }
+  .certificate-track .credential-badge.credential-special { background: #e8edf2; border-color: #a1adb9; color: #334155; }
+  :global(.dark) .certificate-track .credential-badge.credential-special { background: #cbd5e1; border-color: #e2e8f0; color: #1e293b; }
   .empty-state[hidden] { display: none; }
   .empty-state svg { width: 3rem; margin: 0 auto 1rem; fill: none; stroke: var(--cert-sky); stroke-linecap: round; stroke-width: 1.3; }
   .empty-state h2 { color: rgb(15 23 42); font-size: 1.25rem; font-weight: 730; }
@@ -645,13 +646,14 @@ const getCredentialBadge = (id: string) => {
   .certificate-dialog::backdrop { background: rgba(7, 16, 29, 0.8); backdrop-filter: blur(9px); }
   .dialog-shell { position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 1.5rem; background: #f2f5f7; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.42); }
   .dialog-shell { max-height: 90vh; overflow-y: auto; }
-  .certificate-dialog[data-kind="track"] .dialog-image-shell { background: linear-gradient(145deg, #f6df9d, #d7b563); }
-  .certificate-dialog[data-kind="certification"] .dialog-image-shell { background: linear-gradient(145deg, #e8edf2, #bcc5ce); }
-  :global(.dark) .certificate-dialog[data-kind="track"] .dialog-image-shell { background: linear-gradient(145deg, #786137, #4e3f25); }
-  :global(.dark) .certificate-dialog[data-kind="certification"] .dialog-image-shell { background: linear-gradient(145deg, #727d89, #46515f); }
+  .certificate-dialog[data-kind="track"] .dialog-image-shell { background: linear-gradient(145deg, #e8edf2, #bcc5ce); }
+  .certificate-dialog[data-kind="certification"] .dialog-image-shell { background: linear-gradient(145deg, #f6df9d, #d7b563); }
+  :global(.dark) .certificate-dialog[data-kind="track"] .dialog-image-shell { background: linear-gradient(145deg, #727d89, #46515f); }
+  :global(.dark) .certificate-dialog[data-kind="certification"] .dialog-image-shell { background: linear-gradient(145deg, #786137, #4e3f25); }
   .track-courses { padding: 1rem 1.25rem; background: #f1f5f9; color: #1e293b; }
   .track-courses[hidden] { display: none; }
   .track-courses summary { cursor: pointer; font-weight: 750; }
+  .track-source { display: inline-block; margin-top: 0.75rem; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
   .track-course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1rem; }
   .track-course-grid button { border: 1px solid #cbd5e1; border-radius: 0.75rem; overflow: hidden; background: white; text-align: left; transition: transform 180ms ease, box-shadow 180ms ease; }
   .track-course-grid button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #0f172a18; }
@@ -717,10 +719,10 @@ const getCredentialBadge = (id: string) => {
   :global(.dark) .filters-grid select:focus,
   :global(.dark) .filters-grid input:focus { background: rgb(30 41 59); }
   :global(.dark) .certificate-preview { border-color: rgb(51 65 85); background: linear-gradient(145deg, hsl(var(--provider-hue) 28% 20%), hsl(var(--provider-hue) 30% 12%)); }
-  .certificate-track .certificate-preview { background: linear-gradient(145deg, #f6df9d, #d7b563); }
-  .certificate-award .certificate-preview { background: linear-gradient(145deg, #e8edf2, #bcc5ce); }
-  :global(.dark) .certificate-track .certificate-preview { background: linear-gradient(145deg, #786137, #4e3f25); }
-  :global(.dark) .certificate-award .certificate-preview { background: linear-gradient(145deg, #727d89, #46515f); }
+  .certificate-track .certificate-preview { background: linear-gradient(145deg, #e8edf2, #bcc5ce); }
+  .certificate-award .certificate-preview { background: linear-gradient(145deg, #f6df9d, #d7b563); }
+  :global(.dark) .certificate-track .certificate-preview { background: linear-gradient(145deg, #727d89, #46515f); }
+  :global(.dark) .certificate-award .certificate-preview { background: linear-gradient(145deg, #786137, #4e3f25); }
   :global(.dark) .provider { color: hsl(var(--provider-hue) 72% 72%); }
   :global(.dark) .year {
     border-color: hsl(var(--year-hue) 60% 58% / 0.28);
