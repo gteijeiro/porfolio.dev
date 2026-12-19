@@ -18,17 +18,23 @@ source = target.read_text()
 header, payload = source.split('export const certifications: Certification[] = ', 1)
 records = json.loads(payload.strip().rstrip(';'))
 existing = {r['title']: r for r in records if r['provider'] == 'DataCamp'}
+existing_ids = {r['id']: r for r in records if r['provider'] == 'DataCamp'}
+metadata_path = args.directory.parent / 'datacamp.json'
+metadata = {item['file']: item for item in json.loads(metadata_path.read_text())}
 translations = {
     'Profesional en Alfabetización de datos': 'Data Literacy Professional',
     'Fundamentos de GitHub Copilot (GH-300)': 'GitHub Copilot Fundamentals (GH-300)',
     'Fundamentos de IA': 'AI Fundamentals Track',
     'Ingeniero asociado de IA para desarrolladores': 'Associate AI Engineer for Developers',
     'Fundamentos de programación en Python': 'Python Programming Fundamentals',
-    'Shifta - Licencia ChatGPT': 'Shifta - ChatGPT License',
 }
 updated = []
 seen = set()
 for pdf in sorted(args.directory.glob('*.pdf')):
+    if pdf.stem in {
+        'Shifta - Licencia ChatGPT', 'Shifta - ChatGPT License',
+    }:
+        continue
     text = '\n'.join(page.extract_text() for page in PdfReader(pdf).pages)
     credential = text.splitlines()[0]
     if credential in seen:
@@ -44,6 +50,7 @@ for pdf in sorted(args.directory.glob('*.pdf')):
         date = datetime.strptime(match[1], '%B %d, %Y')
     old = existing.get(pdf.stem)
     slug = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', pdf.stem).encode('ascii', 'ignore').decode().lower()).strip('-')
+    old = old or existing_ids.get(f'datacamp-{slug}')
     identifier = old['id'] if old else f'datacamp-{slug}'
     title = old['title'] if old else translations.get(pdf.stem, pdf.stem)
     category = 'development' if 'Python' in title else 'data' if any(x in title for x in ['Data', 'Statistics', 'Analytical']) else 'ai'
@@ -54,6 +61,10 @@ for pdf in sorted(args.directory.glob('*.pdf')):
                   thumbnail=f'/certifications/thumbnails/{identifier}.webp', image=f'/certifications/full/{identifier}.webp')
     if old:
         record.update(category=old['category'], topic=old['topic'])
+    details = metadata[pdf.name]
+    record.update(verificationUrl=details['verificationUrl'], credentialType=details['type'])
+    if '/statement-of-accomplishment/' in details['verificationUrl']:
+        record['downloadUrl'] = details['verificationUrl'] + '?raw=1'
     with tempfile.TemporaryDirectory() as tmp:
         prefix = str(Path(tmp) / 'certificate')
         subprocess.run(['pdftoppm', '-f', '1', '-singlefile', '-scale-to', '1800', '-png', str(pdf), prefix], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)

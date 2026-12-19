@@ -22,6 +22,8 @@ export type CertificationTopic =
   | "web-development"
 
 export interface Certification {
+  credentialType?: string
+  downloadUrl?: string
   id: string
   title: string
   provider: string
@@ -45,9 +47,11 @@ export const certifications: Certification[] = [
     "date": "2026-11-19",
     "year": 2026,
     "sortDate": "2026-11-19",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/7ff9219b0bfa6615afed072c828465bade0d61ec",
     "thumbnail": "/certifications/thumbnails/datacamp-llm-application-evaluation-with-langsmith.webp",
-    "image": "/certifications/full/datacamp-llm-application-evaluation-with-langsmith.webp"
+    "image": "/certifications/full/datacamp-llm-application-evaluation-with-langsmith.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/7ff9219b0bfa6615afed072c828465bade0d61ec?raw=1"
   },
   {
     "id": "datacamp-llm-application-fundamentals-with-langchain",
@@ -58,9 +62,11 @@ export const certifications: Certification[] = [
     "date": "2026-11-14",
     "year": 2026,
     "sortDate": "2026-11-14",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/2271d852b22c4a89c8e463aa487b3b8c481227a9",
     "thumbnail": "/certifications/thumbnails/datacamp-llm-application-fundamentals-with-langchain.webp",
-    "image": "/certifications/full/datacamp-llm-application-fundamentals-with-langchain.webp"
+    "image": "/certifications/full/datacamp-llm-application-fundamentals-with-langchain.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/2271d852b22c4a89c8e463aa487b3b8c481227a9?raw=1"
   },
   {
     "id": "datacamp-data-types-in-python",
@@ -71,9 +77,11 @@ export const certifications: Certification[] = [
     "date": "2026-11-05",
     "year": 2026,
     "sortDate": "2026-11-05",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/047de62d9d9fde5242619b690bef2d45151d6521",
     "thumbnail": "/certifications/thumbnails/datacamp-data-types-in-python.webp",
-    "image": "/certifications/full/datacamp-data-types-in-python.webp"
+    "image": "/certifications/full/datacamp-data-types-in-python.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/047de62d9d9fde5242619b690bef2d45151d6521?raw=1"
   },
   {
     "id": "datacamp-fundamentos-de-programacion-en-python",
@@ -84,9 +92,11 @@ export const certifications: Certification[] = [
     "date": "2026-11-05",
     "year": 2026,
     "sortDate": "2026-11-05",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/track/b4b27f283456fa7adbff1f81524eee20b7f78804",
     "thumbnail": "/certifications/thumbnails/datacamp-fundamentos-de-programacion-en-python.webp",
-    "image": "/certifications/full/datacamp-fundamentos-de-programacion-en-python.webp"
+    "image": "/certifications/full/datacamp-fundamentos-de-programacion-en-python.webp",
+    "credentialType": "track",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/track/b4b27f283456fa7adbff1f81524eee20b7f78804?raw=1"
   },
   {
     "id": "datacamp-intermediate-chatgpt",
@@ -97,22 +107,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-31",
     "year": 2026,
     "sortDate": "2026-10-31",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/cc5ee07f8e2b144fa633ec5b64034cdbb710d88f",
     "thumbnail": "/certifications/thumbnails/datacamp-intermediate-chatgpt.webp",
-    "image": "/certifications/full/datacamp-intermediate-chatgpt.webp"
-  },
-  {
-    "id": "datacamp-shifta-licencia-chatgpt",
-    "title": "Shifta - ChatGPT License",
-    "provider": "DataCamp",
-    "category": "ai",
-    "topic": "ai-llm",
-    "date": "2026-10-31",
-    "year": 2026,
-    "sortDate": "2026-10-31",
-    "verificationUrl": "",
-    "thumbnail": "/certifications/thumbnails/datacamp-shifta-licencia-chatgpt.webp",
-    "image": "/certifications/full/datacamp-shifta-licencia-chatgpt.webp"
+    "image": "/certifications/full/datacamp-intermediate-chatgpt.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/cc5ee07f8e2b144fa633ec5b64034cdbb710d88f?raw=1"
   },
   {
     "id": "datacamp-introduction-to-gpts",
@@ -123,9 +122,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-29",
     "year": 2026,
     "sortDate": "2026-10-29",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/83e4a606b13dc7a2739d96d726c6d8f764136a99",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-gpts.webp",
-    "image": "/certifications/full/datacamp-introduction-to-gpts.webp"
+    "image": "/certifications/full/datacamp-introduction-to-gpts.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/83e4a606b13dc7a2739d96d726c6d8f764136a99?raw=1"
   },
   {
     "id": "datacamp-understanding-prompt-engineering",
@@ -136,9 +137,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-24",
     "year": 2026,
     "sortDate": "2026-10-24",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/55c283d08c0c52b131468d1eba287852ab0a5896",
     "thumbnail": "/certifications/thumbnails/datacamp-understanding-prompt-engineering.webp",
-    "image": "/certifications/full/datacamp-understanding-prompt-engineering.webp"
+    "image": "/certifications/full/datacamp-understanding-prompt-engineering.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/55c283d08c0c52b131468d1eba287852ab0a5896?raw=1"
   },
   {
     "id": "datacamp-introduction-to-chatgpt",
@@ -149,9 +152,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-23",
     "year": 2026,
     "sortDate": "2026-10-23",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/fdc6f8e5ca2972759ca3aef7d2703d580563bd42",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-chatgpt.webp",
-    "image": "/certifications/full/datacamp-introduction-to-chatgpt.webp"
+    "image": "/certifications/full/datacamp-introduction-to-chatgpt.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/fdc6f8e5ca2972759ca3aef7d2703d580563bd42?raw=1"
   },
   {
     "id": "datacamp-data-literacy",
@@ -162,9 +167,10 @@ export const certifications: Certification[] = [
     "date": "2026-10-22",
     "year": 2026,
     "sortDate": "2026-10-22",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/skill-verification/DL0035693721932",
     "thumbnail": "/certifications/thumbnails/datacamp-data-literacy.webp",
-    "image": "/certifications/full/datacamp-data-literacy.webp"
+    "image": "/certifications/full/datacamp-data-literacy.webp",
+    "credentialType": "certification"
   },
   {
     "id": "datacamp-introduction-to-statistics",
@@ -175,9 +181,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-21",
     "year": 2026,
     "sortDate": "2026-10-21",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/a6c1c0df31293bad1802d2c100f21f12b617d0fc",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-statistics.webp",
-    "image": "/certifications/full/datacamp-introduction-to-statistics.webp"
+    "image": "/certifications/full/datacamp-introduction-to-statistics.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/a6c1c0df31293bad1802d2c100f21f12b617d0fc?raw=1"
   },
   {
     "id": "datacamp-profesional-en-alfabetizacion-de-datos",
@@ -188,9 +196,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-21",
     "year": 2026,
     "sortDate": "2026-10-21",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/track/ade2c3a908a110ffb67b2d59d89c59d061bcb31f",
     "thumbnail": "/certifications/thumbnails/datacamp-profesional-en-alfabetizacion-de-datos.webp",
-    "image": "/certifications/full/datacamp-profesional-en-alfabetizacion-de-datos.webp"
+    "image": "/certifications/full/datacamp-profesional-en-alfabetizacion-de-datos.webp",
+    "credentialType": "track",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/track/ade2c3a908a110ffb67b2d59d89c59d061bcb31f?raw=1"
   },
   {
     "id": "datacamp-data-literacy-case-study-remote-working-analysis",
@@ -201,9 +211,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-20",
     "year": 2026,
     "sortDate": "2026-10-20",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/7afa8111f251f0d42cc38c7dda36a5e9cf635c03",
     "thumbnail": "/certifications/thumbnails/datacamp-data-literacy-case-study-remote-working-analysis.webp",
-    "image": "/certifications/full/datacamp-data-literacy-case-study-remote-working-analysis.webp"
+    "image": "/certifications/full/datacamp-data-literacy-case-study-remote-working-analysis.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/7afa8111f251f0d42cc38c7dda36a5e9cf635c03?raw=1"
   },
   {
     "id": "datacamp-data-storytelling-concepts",
@@ -214,9 +226,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-20",
     "year": 2026,
     "sortDate": "2026-10-20",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/2ff80804152ce4cccaae459f02176708e4f85afa",
     "thumbnail": "/certifications/thumbnails/datacamp-data-storytelling-concepts.webp",
-    "image": "/certifications/full/datacamp-data-storytelling-concepts.webp"
+    "image": "/certifications/full/datacamp-data-storytelling-concepts.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/2ff80804152ce4cccaae459f02176708e4f85afa?raw=1"
   },
   {
     "id": "datacamp-forming-analytical-questions",
@@ -227,9 +241,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-17",
     "year": 2026,
     "sortDate": "2026-10-17",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/b109222ff6faad100ec1abf192ef95e8c444dc6b",
     "thumbnail": "/certifications/thumbnails/datacamp-forming-analytical-questions.webp",
-    "image": "/certifications/full/datacamp-forming-analytical-questions.webp"
+    "image": "/certifications/full/datacamp-forming-analytical-questions.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/b109222ff6faad100ec1abf192ef95e8c444dc6b?raw=1"
   },
   {
     "id": "datacamp-introduction-to-data-culture",
@@ -240,9 +256,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-16",
     "year": 2026,
     "sortDate": "2026-10-16",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/7366f615bf4c012c5fd57bb3ab4530c69ceba3d9",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-data-culture.webp",
-    "image": "/certifications/full/datacamp-introduction-to-data-culture.webp"
+    "image": "/certifications/full/datacamp-introduction-to-data-culture.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/7366f615bf4c012c5fd57bb3ab4530c69ceba3d9?raw=1"
   },
   {
     "id": "datacamp-intermediate-python",
@@ -253,9 +271,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-14",
     "year": 2026,
     "sortDate": "2026-10-14",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/92e6d60b6e5a6a8f57ac009f56ec70a8cffc2c51",
     "thumbnail": "/certifications/thumbnails/datacamp-intermediate-python.webp",
-    "image": "/certifications/full/datacamp-intermediate-python.webp"
+    "image": "/certifications/full/datacamp-intermediate-python.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/92e6d60b6e5a6a8f57ac009f56ec70a8cffc2c51?raw=1"
   },
   {
     "id": "datacamp-introduction-to-python",
@@ -266,9 +286,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-12",
     "year": 2026,
     "sortDate": "2026-10-12",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/ecb4190d8b597552d17043753a30fd3fa488ab78",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-python.webp",
-    "image": "/certifications/full/datacamp-introduction-to-python.webp"
+    "image": "/certifications/full/datacamp-introduction-to-python.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/ecb4190d8b597552d17043753a30fd3fa488ab78?raw=1"
   },
   {
     "id": "datacamp-introduction-to-apis-in-python",
@@ -279,9 +301,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-11",
     "year": 2026,
     "sortDate": "2026-10-11",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/a3572e712f95d6e6db8f60a1d7e1420a12ba7000",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-apis-in-python.webp",
-    "image": "/certifications/full/datacamp-introduction-to-apis-in-python.webp"
+    "image": "/certifications/full/datacamp-introduction-to-apis-in-python.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/a3572e712f95d6e6db8f60a1d7e1420a12ba7000?raw=1"
   },
   {
     "id": "datacamp-writing-functions-in-python",
@@ -292,9 +316,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-11",
     "year": 2026,
     "sortDate": "2026-10-11",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/25e825fa1193dd5dfc16ff6c6d76cfeff3be7ccd",
     "thumbnail": "/certifications/thumbnails/datacamp-writing-functions-in-python.webp",
-    "image": "/certifications/full/datacamp-writing-functions-in-python.webp"
+    "image": "/certifications/full/datacamp-writing-functions-in-python.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/25e825fa1193dd5dfc16ff6c6d76cfeff3be7ccd?raw=1"
   },
   {
     "id": "datacamp-python-toolbox",
@@ -305,9 +331,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-08",
     "year": 2026,
     "sortDate": "2026-10-08",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/7ae45928e6b087f632f7b96a5643653c3c3d342a",
     "thumbnail": "/certifications/thumbnails/datacamp-python-toolbox.webp",
-    "image": "/certifications/full/datacamp-python-toolbox.webp"
+    "image": "/certifications/full/datacamp-python-toolbox.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/7ae45928e6b087f632f7b96a5643653c3c3d342a?raw=1"
   },
   {
     "id": "datacamp-intermediate-python-for-developers",
@@ -318,9 +346,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-07",
     "year": 2026,
     "sortDate": "2026-10-07",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/b00fb30e71021c0fad6d262d5c6bc7123ab6a883",
     "thumbnail": "/certifications/thumbnails/datacamp-intermediate-python-for-developers.webp",
-    "image": "/certifications/full/datacamp-intermediate-python-for-developers.webp"
+    "image": "/certifications/full/datacamp-intermediate-python-for-developers.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/b00fb30e71021c0fad6d262d5c6bc7123ab6a883?raw=1"
   },
   {
     "id": "datacamp-introduction-to-ai-agents",
@@ -331,9 +361,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-04",
     "year": 2026,
     "sortDate": "2026-10-04",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/bccf62c3f079513997020a371b2389a6df3982fb",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-ai-agents.webp",
-    "image": "/certifications/full/datacamp-introduction-to-ai-agents.webp"
+    "image": "/certifications/full/datacamp-introduction-to-ai-agents.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/bccf62c3f079513997020a371b2389a6df3982fb?raw=1"
   },
   {
     "id": "datacamp-introduction-to-python-for-developers",
@@ -344,9 +376,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-04",
     "year": 2026,
     "sortDate": "2026-10-04",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/e5f5dd5bb064dcad23e792868182e56495719f9c",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-python-for-developers.webp",
-    "image": "/certifications/full/datacamp-introduction-to-python-for-developers.webp"
+    "image": "/certifications/full/datacamp-introduction-to-python-for-developers.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/e5f5dd5bb064dcad23e792868182e56495719f9c?raw=1"
   },
   {
     "id": "datacamp-introduction-to-ai-for-work",
@@ -357,9 +391,11 @@ export const certifications: Certification[] = [
     "date": "2026-10-03",
     "year": 2026,
     "sortDate": "2026-10-03",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/e27d11aa22480a79e533e6dda3259303ba26dfa3",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-ai-for-work.webp",
-    "image": "/certifications/full/datacamp-introduction-to-ai-for-work.webp"
+    "image": "/certifications/full/datacamp-introduction-to-ai-for-work.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/e27d11aa22480a79e533e6dda3259303ba26dfa3?raw=1"
   },
   {
     "id": "datacamp-responsible-ai-practices",
@@ -370,9 +406,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-27",
     "year": 2026,
     "sortDate": "2026-09-27",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/46dd4f57c79baa5bcd0e48cac25ed833db2e73fb",
     "thumbnail": "/certifications/thumbnails/datacamp-responsible-ai-practices.webp",
-    "image": "/certifications/full/datacamp-responsible-ai-practices.webp"
+    "image": "/certifications/full/datacamp-responsible-ai-practices.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/46dd4f57c79baa5bcd0e48cac25ed833db2e73fb?raw=1"
   },
   {
     "id": "datacamp-claude-code-101",
@@ -383,9 +421,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-26",
     "year": 2026,
     "sortDate": "2026-09-26",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/9d4ca7d2ed5d31d4db7d9cfba9621b5f348fc32f",
     "thumbnail": "/certifications/thumbnails/datacamp-claude-code-101.webp",
-    "image": "/certifications/full/datacamp-claude-code-101.webp"
+    "image": "/certifications/full/datacamp-claude-code-101.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/9d4ca7d2ed5d31d4db7d9cfba9621b5f348fc32f?raw=1"
   },
   {
     "id": "datacamp-introduction-to-agent-skills",
@@ -396,9 +436,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-26",
     "year": 2026,
     "sortDate": "2026-09-26",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/1ead1b667f202d4612ef20d01a43c318b97afda9",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-agent-skills.webp",
-    "image": "/certifications/full/datacamp-introduction-to-agent-skills.webp"
+    "image": "/certifications/full/datacamp-introduction-to-agent-skills.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/1ead1b667f202d4612ef20d01a43c318b97afda9?raw=1"
   },
   {
     "id": "datacamp-introduction-to-data-literacy",
@@ -409,9 +451,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-16",
     "year": 2026,
     "sortDate": "2026-09-16",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/0462c7d18db36511cab771f15ea13de5c7583285",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-data-literacy.webp",
-    "image": "/certifications/full/datacamp-introduction-to-data-literacy.webp"
+    "image": "/certifications/full/datacamp-introduction-to-data-literacy.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/0462c7d18db36511cab771f15ea13de5c7583285?raw=1"
   },
   {
     "id": "datacamp-communicating-data-insights",
@@ -422,9 +466,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-12",
     "year": 2026,
     "sortDate": "2026-09-12",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/e81a922a02338622f647f6f1bac28e127e5ffad7",
     "thumbnail": "/certifications/thumbnails/datacamp-communicating-data-insights.webp",
-    "image": "/certifications/full/datacamp-communicating-data-insights.webp"
+    "image": "/certifications/full/datacamp-communicating-data-insights.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/e81a922a02338622f647f6f1bac28e127e5ffad7?raw=1"
   },
   {
     "id": "datacamp-introduction-to-data",
@@ -435,9 +481,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-08",
     "year": 2026,
     "sortDate": "2026-09-08",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/264a6405b7836982198d138dcaa604eaa58d8ac6",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-data.webp",
-    "image": "/certifications/full/datacamp-introduction-to-data.webp"
+    "image": "/certifications/full/datacamp-introduction-to-data.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/264a6405b7836982198d138dcaa604eaa58d8ac6?raw=1"
   },
   {
     "id": "datacamp-introduction-to-functions-in-python",
@@ -448,9 +496,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-07",
     "year": 2026,
     "sortDate": "2026-09-07",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/e9ebd6983c3afda70d9a18ef72da96377b12d390",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-functions-in-python.webp",
-    "image": "/certifications/full/datacamp-introduction-to-functions-in-python.webp"
+    "image": "/certifications/full/datacamp-introduction-to-functions-in-python.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/e9ebd6983c3afda70d9a18ef72da96377b12d390?raw=1"
   },
   {
     "id": "datacamp-developing-llm-applications-with-langchain",
@@ -461,9 +511,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-05",
     "year": 2026,
     "sortDate": "2026-09-05",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/722d01a3ce4ed96bed122a098b901be584939945",
     "thumbnail": "/certifications/thumbnails/datacamp-developing-llm-applications-with-langchain.webp",
-    "image": "/certifications/full/datacamp-developing-llm-applications-with-langchain.webp"
+    "image": "/certifications/full/datacamp-developing-llm-applications-with-langchain.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/722d01a3ce4ed96bed122a098b901be584939945?raw=1"
   },
   {
     "id": "datacamp-ingeniero-asociado-de-ia-para-desarrolladores",
@@ -474,9 +526,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-05",
     "year": 2026,
     "sortDate": "2026-09-05",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/track/46dcf12638841ea6139546de230aca8edcecf62f",
     "thumbnail": "/certifications/thumbnails/datacamp-ingeniero-asociado-de-ia-para-desarrolladores.webp",
-    "image": "/certifications/full/datacamp-ingeniero-asociado-de-ia-para-desarrolladores.webp"
+    "image": "/certifications/full/datacamp-ingeniero-asociado-de-ia-para-desarrolladores.webp",
+    "credentialType": "track",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/track/46dcf12638841ea6139546de230aca8edcecf62f?raw=1"
   },
   {
     "id": "datacamp-introduction-to-model-context-protocol-mcp",
@@ -487,9 +541,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-05",
     "year": 2026,
     "sortDate": "2026-09-05",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/0d7a9d14c436230ecd726343d01896c996920707",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-model-context-protocol-mcp.webp",
-    "image": "/certifications/full/datacamp-introduction-to-model-context-protocol-mcp.webp"
+    "image": "/certifications/full/datacamp-introduction-to-model-context-protocol-mcp.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/0d7a9d14c436230ecd726343d01896c996920707?raw=1"
   },
   {
     "id": "datacamp-software-engineering-principles-in-python",
@@ -500,9 +556,11 @@ export const certifications: Certification[] = [
     "date": "2026-09-01",
     "year": 2026,
     "sortDate": "2026-09-01",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/05b8c887bc0a0c8f02fda22b9468d1fbe6f6da25",
     "thumbnail": "/certifications/thumbnails/datacamp-software-engineering-principles-in-python.webp",
-    "image": "/certifications/full/datacamp-software-engineering-principles-in-python.webp"
+    "image": "/certifications/full/datacamp-software-engineering-principles-in-python.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/05b8c887bc0a0c8f02fda22b9468d1fbe6f6da25?raw=1"
   },
   {
     "id": "datacamp-building-ai-applications-with-pinecone",
@@ -513,9 +571,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-29",
     "year": 2026,
     "sortDate": "2026-08-29",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/4558bd2e94bfe531eb476b92f169cfa221b13479",
     "thumbnail": "/certifications/thumbnails/datacamp-building-ai-applications-with-pinecone.webp",
-    "image": "/certifications/full/datacamp-building-ai-applications-with-pinecone.webp"
+    "image": "/certifications/full/datacamp-building-ai-applications-with-pinecone.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/4558bd2e94bfe531eb476b92f169cfa221b13479?raw=1"
   },
   {
     "id": "datacamp-introduction-to-embeddings-with-the-openai-api",
@@ -526,9 +586,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-28",
     "year": 2026,
     "sortDate": "2026-08-28",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/d5669bd97e948b67b3f20a432d30ce2c5d82fa7d",
     "thumbnail": "/certifications/thumbnails/datacamp-introduction-to-embeddings-with-the-openai-api.webp",
-    "image": "/certifications/full/datacamp-introduction-to-embeddings-with-the-openai-api.webp"
+    "image": "/certifications/full/datacamp-introduction-to-embeddings-with-the-openai-api.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/d5669bd97e948b67b3f20a432d30ce2c5d82fa7d?raw=1"
   },
   {
     "id": "datacamp-working-with-the-openai-responses-api",
@@ -539,9 +601,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-26",
     "year": 2026,
     "sortDate": "2026-08-26",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/207e3a4c928f6e94a357242cce844ace70d7df3f",
     "thumbnail": "/certifications/thumbnails/datacamp-working-with-the-openai-responses-api.webp",
-    "image": "/certifications/full/datacamp-working-with-the-openai-responses-api.webp"
+    "image": "/certifications/full/datacamp-working-with-the-openai-responses-api.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/207e3a4c928f6e94a357242cce844ace70d7df3f?raw=1"
   },
   {
     "id": "datacamp-llmops-concepts",
@@ -552,9 +616,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-23",
     "year": 2026,
     "sortDate": "2026-08-23",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/fed9d09b23d1d24c75d8ad4b45cfab2d5d2703b3",
     "thumbnail": "/certifications/thumbnails/datacamp-llmops-concepts.webp",
-    "image": "/certifications/full/datacamp-llmops-concepts.webp"
+    "image": "/certifications/full/datacamp-llmops-concepts.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/fed9d09b23d1d24c75d8ad4b45cfab2d5d2703b3?raw=1"
   },
   {
     "id": "datacamp-working-with-hugging-face",
@@ -565,9 +631,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-22",
     "year": 2026,
     "sortDate": "2026-08-22",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/329ce875b391ec73fcef8aac75c5fd0e8f42faa2",
     "thumbnail": "/certifications/thumbnails/datacamp-working-with-hugging-face.webp",
-    "image": "/certifications/full/datacamp-working-with-hugging-face.webp"
+    "image": "/certifications/full/datacamp-working-with-hugging-face.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/329ce875b391ec73fcef8aac75c5fd0e8f42faa2?raw=1"
   },
   {
     "id": "datacamp-prompt-engineering-with-the-openai-api",
@@ -578,9 +646,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-20",
     "year": 2026,
     "sortDate": "2026-08-20",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/9e2c41bb8035dce95cce9a63a348e7263b31b9e1",
     "thumbnail": "/certifications/thumbnails/datacamp-prompt-engineering-with-the-openai-api.webp",
-    "image": "/certifications/full/datacamp-prompt-engineering-with-the-openai-api.webp"
+    "image": "/certifications/full/datacamp-prompt-engineering-with-the-openai-api.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/9e2c41bb8035dce95cce9a63a348e7263b31b9e1?raw=1"
   },
   {
     "id": "datacamp-working-with-the-openai-api",
@@ -591,9 +661,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-16",
     "year": 2026,
     "sortDate": "2026-08-16",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/95625d51b6f8a864fe84cdad5e5f2b88193707f7",
     "thumbnail": "/certifications/thumbnails/datacamp-working-with-the-openai-api.webp",
-    "image": "/certifications/full/datacamp-working-with-the-openai-api.webp"
+    "image": "/certifications/full/datacamp-working-with-the-openai-api.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/95625d51b6f8a864fe84cdad5e5f2b88193707f7?raw=1"
   },
   {
     "id": "datacamp-advanced-ai-assisted-coding-for-developers",
@@ -604,9 +676,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-13",
     "year": 2026,
     "sortDate": "2026-08-13",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/8ba9cf354e44ff1512c28824f13c893e3a51a6d6",
     "thumbnail": "/certifications/thumbnails/datacamp-advanced-ai-assisted-coding-for-developers.webp",
-    "image": "/certifications/full/datacamp-advanced-ai-assisted-coding-for-developers.webp"
+    "image": "/certifications/full/datacamp-advanced-ai-assisted-coding-for-developers.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/8ba9cf354e44ff1512c28824f13c893e3a51a6d6?raw=1"
   },
   {
     "id": "datacamp-fundamentos-de-github-copilot-gh-300",
@@ -617,9 +691,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-13",
     "year": 2026,
     "sortDate": "2026-08-13",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/track/7e930a773900810469b3500b5ef99e59779d2fec",
     "thumbnail": "/certifications/thumbnails/datacamp-fundamentos-de-github-copilot-gh-300.webp",
-    "image": "/certifications/full/datacamp-fundamentos-de-github-copilot-gh-300.webp"
+    "image": "/certifications/full/datacamp-fundamentos-de-github-copilot-gh-300.webp",
+    "credentialType": "track",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/track/7e930a773900810469b3500b5ef99e59779d2fec?raw=1"
   },
   {
     "id": "datacamp-ai-assisted-coding-for-developers",
@@ -630,9 +706,11 @@ export const certifications: Certification[] = [
     "date": "2026-08-12",
     "year": 2026,
     "sortDate": "2026-08-12",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/682c504ecadd5e3901173a468b951e3fe3867644",
     "thumbnail": "/certifications/thumbnails/datacamp-ai-assisted-coding-for-developers.webp",
-    "image": "/certifications/full/datacamp-ai-assisted-coding-for-developers.webp"
+    "image": "/certifications/full/datacamp-ai-assisted-coding-for-developers.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/682c504ecadd5e3901173a468b951e3fe3867644?raw=1"
   },
   {
     "id": "datacamp-ai-fundamentals",
@@ -643,9 +721,10 @@ export const certifications: Certification[] = [
     "date": "2026-08-10",
     "year": 2026,
     "sortDate": "2026-08-10",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/skill-verification/AIF0025152023944",
     "thumbnail": "/certifications/thumbnails/datacamp-ai-fundamentals.webp",
-    "image": "/certifications/full/datacamp-ai-fundamentals.webp"
+    "image": "/certifications/full/datacamp-ai-fundamentals.webp",
+    "credentialType": "certification"
   },
   {
     "id": "liderazgo-y-gestion-de-equipos-certificacion-3849fef6",
@@ -684,7 +763,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-07-01",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/0b12454314c21e9f8c1db9307ac433c6a72581eb",
     "thumbnail": "/certifications/thumbnails/introduccion-a-los-modelos-claude-91f4b343.webp",
-    "image": "/certifications/full/introduccion-a-los-modelos-claude-91f4b343.webp"
+    "image": "/certifications/full/introduccion-a-los-modelos-claude-91f4b343.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/0b12454314c21e9f8c1db9307ac433c6a72581eb?raw=1"
   },
   {
     "id": "software-development-with-claude-code-cae19df0",
@@ -697,7 +778,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-06-27",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/5cdc2e786218c4dd9b12713f4ad53c47f91d6145",
     "thumbnail": "/certifications/thumbnails/software-development-with-claude-code-cae19df0.webp",
-    "image": "/certifications/full/software-development-with-claude-code-cae19df0.webp"
+    "image": "/certifications/full/software-development-with-claude-code-cae19df0.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/5cdc2e786218c4dd9b12713f4ad53c47f91d6145?raw=1"
   },
   {
     "id": "datacamp-fundamentos-de-ia",
@@ -708,9 +791,11 @@ export const certifications: Certification[] = [
     "date": "2026-06-15",
     "year": 2026,
     "sortDate": "2026-06-15",
-    "verificationUrl": "",
+    "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/track/8a5182ca9a4a4831ea0150cc15dbcd7c6c6924f6",
     "thumbnail": "/certifications/thumbnails/datacamp-fundamentos-de-ia.webp",
-    "image": "/certifications/full/datacamp-fundamentos-de-ia.webp"
+    "image": "/certifications/full/datacamp-fundamentos-de-ia.webp",
+    "credentialType": "track",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/track/8a5182ca9a4a4831ea0150cc15dbcd7c6c6924f6?raw=1"
   },
   {
     "id": "etica-de-la-ia-6152d617",
@@ -723,7 +808,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-06-15",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/6d8a9461c98cf145dc0e0ef2bfeee5ae4c5bff80",
     "thumbnail": "/certifications/thumbnails/etica-de-la-ia-6152d617.webp",
-    "image": "/certifications/full/etica-de-la-ia-6152d617.webp"
+    "image": "/certifications/full/etica-de-la-ia-6152d617.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/6d8a9461c98cf145dc0e0ef2bfeee5ae4c5bff80?raw=1"
   },
   {
     "id": "conceptos-de-la-ia-generativa-f74cdc1c",
@@ -736,7 +823,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-06-03",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/72b9a4caa2ed693ae57c160a1dbdb7b90ab3fd95",
     "thumbnail": "/certifications/thumbnails/conceptos-de-la-ia-generativa-f74cdc1c.webp",
-    "image": "/certifications/full/conceptos-de-la-ia-generativa-f74cdc1c.webp"
+    "image": "/certifications/full/conceptos-de-la-ia-generativa-f74cdc1c.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/72b9a4caa2ed693ae57c160a1dbdb7b90ab3fd95?raw=1"
   },
   {
     "id": "conceptos-de-grandes-modelos-linguisticos-llm-d3d2f0c2",
@@ -749,7 +838,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-05-18",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/8385f3cea58d5987c54f7313f4ea098569a931e1",
     "thumbnail": "/certifications/thumbnails/conceptos-de-grandes-modelos-linguisticos-llm-d3d2f0c2.webp",
-    "image": "/certifications/full/conceptos-de-grandes-modelos-linguisticos-llm-d3d2f0c2.webp"
+    "image": "/certifications/full/conceptos-de-grandes-modelos-linguisticos-llm-d3d2f0c2.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/8385f3cea58d5987c54f7313f4ea098569a931e1?raw=1"
   },
   {
     "id": "understanding-machine-learning-3c85b1d8",
@@ -762,7 +853,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-05-09",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/9f1318df521336e036f7228c5fadaae6f0e3e441",
     "thumbnail": "/certifications/thumbnails/understanding-machine-learning-3c85b1d8.webp",
-    "image": "/certifications/full/understanding-machine-learning-3c85b1d8.webp"
+    "image": "/certifications/full/understanding-machine-learning-3c85b1d8.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/9f1318df521336e036f7228c5fadaae6f0e3e441?raw=1"
   },
   {
     "id": "comprender-chatgpt-862ce4cd",
@@ -775,7 +868,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-04-26",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/a8edad8d44193073c238819653ec5ca866303228",
     "thumbnail": "/certifications/thumbnails/comprender-chatgpt-862ce4cd.webp",
-    "image": "/certifications/full/comprender-chatgpt-862ce4cd.webp"
+    "image": "/certifications/full/comprender-chatgpt-862ce4cd.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/a8edad8d44193073c238819653ec5ca866303228?raw=1"
   },
   {
     "id": "comprender-la-inteligencia-artificial-d461c484",
@@ -788,7 +883,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-04-26",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/f7d03d2769554b8412860fad9c97eaeb37693260",
     "thumbnail": "/certifications/thumbnails/comprender-la-inteligencia-artificial-d461c484.webp",
-    "image": "/certifications/full/comprender-la-inteligencia-artificial-d461c484.webp"
+    "image": "/certifications/full/comprender-la-inteligencia-artificial-d461c484.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/f7d03d2769554b8412860fad9c97eaeb37693260?raw=1"
   },
   {
     "id": "claude-code-101-72b93466",
@@ -866,7 +963,9 @@ export const certifications: Certification[] = [
     "sortDate": "2026-01-08",
     "verificationUrl": "https://www.datacamp.com/statement-of-accomplishment/course/34f25bae7da100b62410c1f4920f122c9782c440",
     "thumbnail": "/certifications/thumbnails/desarrollo-de-software-con-github-copilot-3d3701bb.webp",
-    "image": "/certifications/full/desarrollo-de-software-con-github-copilot-3d3701bb.webp"
+    "image": "/certifications/full/desarrollo-de-software-con-github-copilot-3d3701bb.webp",
+    "credentialType": "course",
+    "downloadUrl": "https://www.datacamp.com/statement-of-accomplishment/course/34f25bae7da100b62410c1f4920f122c9782c440?raw=1"
   },
   {
     "id": "curso-basico-de-vocabulario-y-expresiones-en-ingles-424a1082",
