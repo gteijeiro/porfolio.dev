@@ -275,10 +275,6 @@ export const es = {
         title: "Mi Consumo Móvil",
         description: "Aplicación y widget de escritorio para macOS, desarrollados en Swift, que permiten consultar los gigas disponibles y el vencimiento de los packs de Mi Personal. Acerca la información de consumo al escritorio sin tener que recorrer el portal en cada consulta. Proyecto comunitario no oficial, sin afiliación con Personal, que requiere una cuenta propia del servicio. Código abierto bajo licencia MIT.",
       },
-      llmExtraction: {
-        title: "Laboratorio de extracción con LLM",
-        description: "Laboratorio en Python para transformar texto libre en JSON validado. Las reglas, los modelos de entrada y salida y los ejemplos se definen en Markdown, permitiendo adaptar la extracción a distintos temas sin reescribir la herramienta. Incluye una CLI, ejemplos sintéticos de reclamos y soporte, y conexiones con Groq, OpenAI, Anthropic, Ollama y proveedores compatibles. Orientado a pruebas y prototipos; publicado bajo licencia MIT.",
-      },
       aesa: {
         title: "Labor · AESA",
         description: "Proyecto de uso interno para AESA, una empresa de YPF. Participé como Desarrollador Senior a través de SHIFTA en una solución para calcular y verificar costos asociados a los empleados. Labor automatiza flujos mensuales mediante la validación de datos, la aplicación de reglas de negocio y el procesamiento de cálculos sobre grandes volúmenes de datos. La solución se construyó con .NET Core 8, Entity Framework y SQL en el backend, React y Next.js en el frontend, bajo una arquitectura de microservicios. La seguridad se implementó con Microsoft Entra y JWT. También se utilizaron Quartz y xUnit, con configuración, despliegue y monitoreo en Azure.",

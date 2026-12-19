@@ -273,10 +273,6 @@ export const en = {
         title: "Mi Consumo Móvil",
         description: "Swift application and desktop widget for macOS to check available mobile data and Mi Personal pack expiration dates. Brings usage information to the desktop without navigating the portal for each check. An unofficial community project, not affiliated with Personal, requiring the user's own service account. Open source under the MIT license.",
       },
-      llmExtraction: {
-        title: "LLM Extraction Lab",
-        description: "Python lab for transforming free-form text into validated JSON. Extraction rules, input and output models, and examples are defined in Markdown, making it possible to adapt the tool to different topics without rewriting it. Includes a CLI, synthetic claims and support examples, and integrations with Groq, OpenAI, Anthropic, Ollama, and compatible providers. Designed for testing and prototyping; released under the MIT license.",
-      },
       aesa: {
         title: "Labor · AESA",
         description: "Internal project for AESA, a YPF company. I contributed as a Senior Developer through SHIFTA to a solution for calculating and verifying employee-related costs. Labor automates monthly workflows through data validation, business rules, and calculations across large volumes of data. The solution was built with .NET Core 8, Entity Framework, and SQL for the backend, React and Next.js for the frontend, following a microservices architecture. Security was implemented with Microsoft Entra and JWT. The stack also included Quartz and xUnit, with configuration, deployment, and monitoring on Azure.",
