@@ -105,7 +105,7 @@ export const en = {
     learnMore: "Learn more",
     items: [
       {
-        date: "February 2024 - Present",
+        date: "February 2024 - December 2026",
         title: "Senior Developer",
         company: "SHIFTA",
         description:
@@ -237,6 +237,30 @@ export const en = {
       BITBUCKET: "Bitbucket",
     },
     items: {
+      lanLink: {
+        title: "LanLink",
+        description: "Cross-platform Flutter and Dart application for transferring files between devices over a local network, without accounts or external servers. Includes device discovery, QR pairing, transfer approval, and progress tracking. The project targets Android, iOS, Windows, macOS, and Linux, with nearby connectivity features depending on the operating system and hardware. Open source under the MIT license.",
+      },
+      cameraViewer: {
+        title: "Camera Viewer",
+        description: "Python desktop application built with PySide6 for viewing Imou and Dahua cameras over a local network. Combines live video, ONVIF discovery, RTSP profiles, and access to recordings and events on compatible devices. The initial version targets Apple Silicon macOS; Windows and Linux validation is pending. Open source under the MIT license.",
+      },
+      mobileUsage: {
+        title: "Mi Consumo Móvil",
+        description: "Swift application and desktop widget for macOS to check available mobile data and Mi Personal pack expiration dates. Brings usage information to the desktop without navigating the portal for each check. An unofficial community project, not affiliated with Personal, requiring the user's own service account. Open source under the MIT license.",
+      },
+      llmExtraction: {
+        title: "LLM Extraction Lab",
+        description: "Python lab for transforming free-form text into validated JSON. Extraction rules, input and output models, and examples are defined in Markdown, making it possible to adapt the tool to different topics without rewriting it. Includes a CLI, synthetic claims and support examples, and integrations with Groq, OpenAI, Anthropic, Ollama, and compatible providers. Designed for testing and prototyping; released under the MIT license.",
+      },
+      ypf: {
+        title: "YPF · Internal Solutions",
+        description: "Contributed as a Senior Developer through SHIFTA to strategic internal solutions for the YPF ecosystem. Work focused on supporting business needs and the evolution of enterprise applications. This overview describes the experience without disclosing client source code or internal information.",
+      },
+      galiciaSeguros: {
+        title: "Galicia Seguros · Digital Platforms",
+        description: "Contributed as a Senior Developer through SHIFTA within multidisciplinary agile teams for Galicia Seguros. Collaborated on the technological evolution and modernization of its digital platforms, working with the team to support business needs. This overview summarizes the experience without disclosing client source code or internal information.",
+      },
       filesTools: {
         title: "Files Tools",
         description:
@@ -250,7 +274,7 @@ export const en = {
       solarCost: {
         title: "SolarCost",
         description:
-          "Python suite for monitoring Solar Assistant data and calculating the real cost of electricity. The project is split into two complementary repositories published on PyPI: `solarcost-bridge`, which authenticates against Solar Assistant, consumes the Totals websocket, persists the state, and exposes it over HTTP; and `solarcost-web`, a web application that manages billing periods, tariffs, fixed charges, and taxes, compares inverter readings against utility readings, and estimates the monthly bill with charts and configurable rules.",
+          "Open-source Python suite for monitoring SolarAssistant and estimating energy costs. It consists of two packages published on PyPI: solarcost-bridge reads counters from the official REST API, stores readings in SQLite, and exposes them over HTTP; solarcost-web manages installations, billing periods, tariffs, charges, and taxes. It compares inverter and utility readings, charts consumption, and estimates cumulative savings. Includes authentication and a read-only API for integrations.",
       },
       telegramBot: {
         title: "Telegram Bot",

@@ -105,7 +105,7 @@ export const es = {
     learnMore: "Saber mas",
     items: [
       {
-        date: "Febrero 2024 - Actualidad",
+        date: "Febrero 2024 - Diciembre 2026",
         title: "Desarrollador Sr",
         company: "SHIFTA",
         description:
@@ -239,6 +239,30 @@ export const es = {
       BITBUCKET: "Bitbucket",
     },
     items: {
+      lanLink: {
+        title: "LanLink",
+        description: "Aplicación multiplataforma desarrollada con Flutter y Dart para transferir archivos entre dispositivos por red local, sin cuentas ni servidores externos. Incluye descubrimiento de equipos, vinculación mediante QR, aprobación de transferencias y seguimiento del progreso. El proyecto contempla Android, iOS, Windows, macOS y Linux, con funciones de conexión cercana cuya disponibilidad depende del sistema y del hardware. Código abierto bajo licencia MIT.",
+      },
+      cameraViewer: {
+        title: "Visor de cámaras",
+        description: "Aplicación de escritorio en Python con PySide6 para visualizar cámaras Imou y Dahua desde la red local. Integra video en vivo, descubrimiento ONVIF, perfiles RTSP y consulta de grabaciones y eventos en equipos compatibles. La primera versión está preparada para macOS con Apple Silicon; Windows y Linux están pendientes de validación. Código abierto bajo licencia MIT.",
+      },
+      mobileUsage: {
+        title: "Mi Consumo Móvil",
+        description: "Aplicación y widget de escritorio para macOS, desarrollados en Swift, que permiten consultar los gigas disponibles y el vencimiento de los packs de Mi Personal. Acerca la información de consumo al escritorio sin tener que recorrer el portal en cada consulta. Proyecto comunitario no oficial, sin afiliación con Personal, que requiere una cuenta propia del servicio. Código abierto bajo licencia MIT.",
+      },
+      llmExtraction: {
+        title: "Laboratorio de extracción con LLM",
+        description: "Laboratorio en Python para transformar texto libre en JSON validado. Las reglas, los modelos de entrada y salida y los ejemplos se definen en Markdown, permitiendo adaptar la extracción a distintos temas sin reescribir la herramienta. Incluye una CLI, ejemplos sintéticos de reclamos y soporte, y conexiones con Groq, OpenAI, Anthropic, Ollama y proveedores compatibles. Orientado a pruebas y prototipos; publicado bajo licencia MIT.",
+      },
+      ypf: {
+        title: "YPF · Soluciones internas",
+        description: "Participación como Desarrollador Senior a través de SHIFTA en el desarrollo de soluciones estratégicas internas para el ecosistema de YPF. Trabajo orientado a acompañar necesidades del negocio y la evolución de sus aplicaciones empresariales. Esta ficha presenta una descripción general de la experiencia, sin divulgar código ni información interna del cliente.",
+      },
+      galiciaSeguros: {
+        title: "Galicia Seguros · Plataformas digitales",
+        description: "Participación como Desarrollador Senior a través de SHIFTA, integrado en células ágiles multidisciplinarias para Galicia Seguros. Colaboración en la evolución tecnológica y modernización de sus plataformas digitales, acompañando las necesidades del negocio junto al equipo. Esta ficha resume la experiencia sin divulgar código ni información interna del cliente.",
+      },
       filesTools: {
         title: "Files Tools",
         description:
@@ -252,7 +276,7 @@ export const es = {
       solarCost: {
         title: "SolarCost",
         description:
-          "Suite en Python para monitorear datos de Solar Assistant y calcular el costo real de la energia. El proyecto se divide en dos repositorios complementarios publicados en PyPI: `solarcost-bridge`, que se autentica contra Solar Assistant, consume el websocket de Totales, persiste el estado y lo expone por HTTP; y `solarcost-web`, una aplicacion web que administra periodos de facturacion, tarifas, cargos e impuestos, compara mediciones del inversor contra la compania y estima la factura mensual con graficos y reglas configurables.",
+          "Suite open source en Python para monitorear SolarAssistant y estimar el costo de la energía. Se compone de dos paquetes publicados en PyPI: solarcost-bridge consulta los contadores de la API REST oficial, conserva las lecturas en SQLite y las expone por HTTP; solarcost-web administra instalaciones, períodos de facturación, tarifas, cargos e impuestos. Permite comparar mediciones del inversor y de la compañía, visualizar consumos y estimar el ahorro acumulado. Incluye autenticación y una API de consulta para integraciones.",
       },
       telegramBot: {
         title: "Telegram Bot",
