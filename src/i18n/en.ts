@@ -194,6 +194,11 @@ export const en = {
       DOTNET: ".NET",
       DOTNET_CORE: ".NET Core",
       DOTNET8: ".NET Core 8",
+      DOTNET10: ".NET 10",
+      NODE: "Node.js",
+      ORACLE: "Oracle",
+      REDIS: "Redis",
+      MEDIATR: "MediatR",
       ENTRA: "Microsoft Entra",
       MICROSERVICES: "Microservices",
       REACT: "React",
@@ -266,8 +271,8 @@ export const en = {
         description: "Internal project for AESA, a YPF company. I contributed as a Senior Developer through SHIFTA to a solution for calculating and verifying employee-related costs. Labor automates monthly workflows through data validation, business rules, and calculations across large volumes of data. The solution was built with .NET Core 8, Entity Framework, and SQL for the backend, React and Next.js for the frontend, following a microservices architecture. Security was implemented with Microsoft Entra and JWT. The stack also included Quartz and xUnit, with configuration, deployment, and monitoring on Azure.",
       },
       galiciaSeguros: {
-        title: "Galicia Seguros · Digital Platforms",
-        description: "Contributed as a Senior Developer through SHIFTA within multidisciplinary agile teams for Galicia Seguros. Collaborated on the technological evolution and modernization of its digital platforms, working with the team to support business needs. This overview summarizes the experience without disclosing client source code or internal information.",
+        title: "Galicia Seguros · Claims and Innovation",
+        description: "Contributed as a Senior Developer through SHIFTA to several projects at Galicia Seguros, primarily working on the backend of infrastructure services for the claims area. Worked on microservices-based solutions using .NET 8 and .NET 10, Microsoft Entra for security integration, and xUnit for testing. The project ecosystem included React, Next.js, Node.js, and TypeScript, alongside Oracle and SQL. Services also used Entity Framework, MongoDB, Redis, and MediatR. Additionally, I helped create event-driven innovation projects and webhook integrations, collaborating with multidisciplinary agile teams.",
       },
       filesTools: {
         title: "Files Tools",
