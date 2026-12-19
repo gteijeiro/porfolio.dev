@@ -326,8 +326,35 @@ const getCredentialBadge = (id: string) => {
     const dialogVerification = dialog?.querySelector<HTMLAnchorElement>("[data-dialog-verification]")
 
     if (dialog && dialogImage && dialogTitle && dialogProvider && dialogDate && dialogVerification) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+      const shell = dialog.querySelector<HTMLElement>('.dialog-shell')
+      const courseDetails = dialog.querySelector<HTMLDetailsElement>('[data-track-courses]')
+      let expansion: Animation | undefined
+      courseDetails?.querySelector('summary')?.addEventListener('click', (event) => {
+        if (reducedMotion.matches) return
+        event.preventDefault()
+        const startHeight = courseDetails.getBoundingClientRect().height
+        const opening = !courseDetails.open
+        expansion?.cancel()
+        courseDetails.open = true
+        const endHeight = opening ? courseDetails.getBoundingClientRect().height
+          : (courseDetails.querySelector('summary')?.getBoundingClientRect().height ?? 0) + 32
+        courseDetails.style.overflow = 'hidden'
+        expansion = courseDetails.animate(
+          { height: [`${startHeight}px`, `${endHeight}px`] },
+          { duration: 260, easing: 'ease-in-out' },
+        )
+        expansion.onfinish = () => {
+          courseDetails.open = opening
+          courseDetails.style.overflow = ''
+          expansion = undefined
+        }
+      })
       document.querySelectorAll<HTMLButtonElement>("[data-open-certificate]").forEach((button) => {
         button.addEventListener("click", () => {
+          expansion?.cancel()
+          expansion = undefined
+          if (courseDetails) courseDetails.style.overflow = ''
           dialog.dataset.kind = button.dataset.kind ?? 'course'
           const courseList = dialog.querySelector<HTMLDetailsElement>('[data-track-courses]')
           if (courseList) {
@@ -344,6 +371,14 @@ const getCredentialBadge = (id: string) => {
           dialogVerification.hidden = !verification
           dialogVerification.href = verification
           if (!dialog.open) dialog.showModal()
+          if (!reducedMotion.matches) {
+            shell?.getAnimations().forEach(animation => animation.cancel())
+            shell?.animate(
+              [{ opacity: 0, transform: 'translateY(12px) scale(0.985)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
+              { duration: 240, easing: 'ease-out' },
+            )
+          }
+          shell?.scrollTo({ top: 0 })
           document.body.style.overflow = "hidden"
         })
       })
@@ -614,13 +649,17 @@ const getCredentialBadge = (id: string) => {
   .certificate-dialog[data-kind="certification"] .dialog-image-shell { background: linear-gradient(145deg, #e8edf2, #bcc5ce); }
   :global(.dark) .certificate-dialog[data-kind="track"] .dialog-image-shell { background: linear-gradient(145deg, #786137, #4e3f25); }
   :global(.dark) .certificate-dialog[data-kind="certification"] .dialog-image-shell { background: linear-gradient(145deg, #727d89, #46515f); }
-  .track-courses { padding: 1rem 1.25rem; background: #fff8e6; color: #422006; }
+  .track-courses { padding: 1rem 1.25rem; background: #f1f5f9; color: #1e293b; }
   .track-courses[hidden] { display: none; }
   .track-courses summary { cursor: pointer; font-weight: 750; }
   .track-course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1rem; }
-  .track-course-grid button { border: 1px solid #d7b563; border-radius: 0.75rem; overflow: hidden; background: white; text-align: left; }
+  .track-course-grid button { border: 1px solid #cbd5e1; border-radius: 0.75rem; overflow: hidden; background: white; text-align: left; transition: transform 180ms ease, box-shadow 180ms ease; }
+  .track-course-grid button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #0f172a18; }
   .track-course-grid button:focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
-  .track-course-grid img { width: 100%; aspect-ratio: 360 / 254; object-fit: contain; background: #f1e3bc; }
+  .track-course-grid img { width: 100%; aspect-ratio: 360 / 254; object-fit: contain; background: #e2e8f0; }
+  :global(.dark) .track-courses { background: #172131; color: #e2e8f0; }
+  :global(.dark) .track-course-grid button { background: #1e293b; border-color: #475569; }
+  :global(.dark) .track-course-grid img { background: #334155; }
   .track-course-grid span { display: block; padding: 0.65rem; font-size: 0.8rem; font-weight: 650; }
   .dialog-close { position: absolute; z-index: 3; top: 0.75rem; right: 0.75rem; display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; color: white; background: rgba(16, 35, 63, 0.78); backdrop-filter: blur(8px); }
   .dialog-close svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
@@ -691,6 +730,8 @@ const getCredentialBadge = (id: string) => {
   :global(.dark) .tags span { border-color: rgb(51 65 85); color: rgb(203 213 225); background: rgb(30 41 59); }
 
   @media (prefers-reduced-motion: reduce) {
+    .track-course-grid button { transition: none; }
+    .track-course-grid button:hover { transform: none; }
     .certificate-card,
     .certificate-preview img,
     .preview-action { transition: none; }
