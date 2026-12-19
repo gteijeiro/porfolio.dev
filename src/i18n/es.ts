@@ -109,7 +109,7 @@ export const es = {
         title: "Desarrollador Sr",
         company: "SHIFTA",
         description:
-          "Me desempeñé como Desarrollador Senior en proyectos para AESA, una empresa de YPF, y Galicia Seguros. En AESA participé en el desarrollo de soluciones internas con .NET Core 8, Next.js en el frontend e integración de seguridad con Microsoft Entra, utilizando una arquitectura de microservicios. En Galicia Seguros integré células ágiles multidisciplinarias para acompañar la evolución y modernización de sus plataformas digitales.",
+          "Como Desarrollador Senior, participé en el desarrollo de Labor para AESA, una empresa de YPF. Esta aplicación interna automatiza el cálculo y la verificación mensual de los costos de personal: valida grandes volúmenes de datos y aplica reglas de negocio. Para Galicia Seguros trabajé principalmente en el backend de los servicios de infraestructura del área de siniestros. También colaboré con equipos multidisciplinarios en proyectos de innovación basados en eventos e integraciones mediante webhooks. En ambos proyectos trabajé con microservicios en .NET y con Microsoft Entra para la gestión de identidades y accesos.",
       },
       {
         date: "Junio 2018 - Febrero 2024",

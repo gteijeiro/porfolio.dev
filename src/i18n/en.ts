@@ -109,7 +109,7 @@ export const en = {
         title: "Senior Developer",
         company: "SHIFTA",
         description:
-          "Worked as a Senior Developer on projects for AESA, a YPF company, and Galicia Seguros. At AESA, I contributed to internal solutions using .NET Core 8, Next.js for the frontend, and Microsoft Entra for security integration, following a microservices architecture. At Galicia Seguros, I joined multidisciplinary agile teams supporting the evolution and modernization of its digital platforms.",
+          "As a Senior Developer, I helped build Labor for AESA, a YPF company. This internal application automates monthly employee cost calculations and checks by validating large volumes of data and applying business rules. At Galicia Seguros, I focused on backend development for infrastructure services supporting the claims team. I also worked with multidisciplinary teams on event-driven innovation projects and webhook integrations. Across both clients, I worked with .NET microservices and Microsoft Entra for identity and access management.",
       },
       {
         date: "June 2018 - February 2024",
