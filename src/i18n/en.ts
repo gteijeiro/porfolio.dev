@@ -264,7 +264,7 @@ export const en = {
       },
       aesa: {
         title: "Labor · AESA",
-        description: "Internal project for AESA, a YPF company, developed between April 2024 and July 2025. I contributed as a Senior Developer through SHIFTA to a solution for calculating and verifying employee-related costs, including cafeteria services, vacation costs, and other internal expenses. Labor automated monthly workforce and accounting workflows: it centralized file ingestion and data validation, applied business rules, and orchestrated large-scale calculations. Background jobs supported high concurrency and process continuity, alongside independent test environments using real-world cases. The solution used .NET Core 8, Entity Framework, and SQL for the backend, React and Next.js for the frontend, and a microservices architecture. Security integrated Microsoft Entra and JWT. The stack also included Quartz, xUnit, and OpenXML, with configuration, deployment, and monitoring on Azure.",
+        description: "Internal project for AESA, a YPF company. I contributed as a Senior Developer through SHIFTA to a solution for calculating and verifying employee-related costs. Labor automates monthly workflows through data validation, business rules, and calculations across large volumes of data. The solution was built with .NET Core 8, Entity Framework, and SQL for the backend, React and Next.js for the frontend, following a microservices architecture. Security was implemented with Microsoft Entra and JWT. The stack also included Quartz, xUnit, and OpenXML, with configuration, deployment, and monitoring on Azure.",
       },
       galiciaSeguros: {
         title: "Galicia Seguros · Digital Platforms",
