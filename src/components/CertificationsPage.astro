@@ -66,6 +66,13 @@ const tracks = new Set([
   'datacamp-ingeniero-asociado-de-ia-para-desarrolladores',
   'datacamp-fundamentos-de-github-copilot-gh-300',
 ])
+const pythonCourseIds = [
+  'datacamp-introduction-to-python-for-developers',
+  'datacamp-intermediate-python-for-developers',
+  'datacamp-python-toolbox',
+  'datacamp-data-types-in-python',
+]
+const pythonCourses = pythonCourseIds.map(id => localizedCertifications.find(item => item.id === id)).filter(Boolean)
 const getCredentialBadge = (id: string) => {
   if (id === 'datacamp-fundamentos-de-programacion-en-python') {
     return lang === 'es' ? 'Trayecto · 4 cursos' : 'Track · 4 courses'
@@ -164,6 +171,8 @@ const getCredentialBadge = (id: string) => {
             type="button"
             class="certificate-preview"
             data-open-certificate
+            data-certificate-id={certificate.id}
+            data-kind={tracks.has(certificate.id) ? 'track' : certificate.credentialType ?? 'course'}
             data-image={certificate.image}
             data-title={certificate.displayTitle}
             data-provider={certificate.provider}
@@ -247,6 +256,17 @@ const getCredentialBadge = (id: string) => {
           </svg>
         </a>
       </div>
+      <details class="track-courses" data-track-courses hidden>
+        <summary>{lang === 'es' ? 'Ver los 4 cursos incluidos' : 'View the 4 included courses'}</summary>
+        <div class="track-course-grid">
+          {pythonCourses.map(course => course && (
+            <button type="button" data-open-track-course={course.id}>
+              <img src={course.thumbnail} alt="" width="360" height="254" loading="lazy" />
+              <span>{course.displayTitle}</span>
+            </button>
+          ))}
+        </div>
+      </details>
     </div>
   </dialog>
 </main>
@@ -308,6 +328,12 @@ const getCredentialBadge = (id: string) => {
     if (dialog && dialogImage && dialogTitle && dialogProvider && dialogDate && dialogVerification) {
       document.querySelectorAll<HTMLButtonElement>("[data-open-certificate]").forEach((button) => {
         button.addEventListener("click", () => {
+          dialog.dataset.kind = button.dataset.kind ?? 'course'
+          const courseList = dialog.querySelector<HTMLDetailsElement>('[data-track-courses]')
+          if (courseList) {
+            courseList.hidden = button.dataset.certificateId !== 'datacamp-fundamentos-de-programacion-en-python'
+            courseList.open = false
+          }
           dialogTitle.textContent = button.dataset.title ?? ""
           dialogProvider.textContent = button.dataset.provider ?? ""
           dialogDate.textContent = button.dataset.date ?? ""
@@ -317,8 +343,15 @@ const getCredentialBadge = (id: string) => {
           const verification = button.dataset.verification ?? ""
           dialogVerification.hidden = !verification
           dialogVerification.href = verification
-          dialog.showModal()
+          if (!dialog.open) dialog.showModal()
           document.body.style.overflow = "hidden"
+        })
+      })
+      dialog.querySelectorAll<HTMLButtonElement>('[data-open-track-course]').forEach(link => {
+        link.addEventListener('click', () => {
+          const target = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-open-certificate]'))
+            .find(button => button.dataset.certificateId === link.dataset.openTrackCourse)
+          target?.click()
         })
       })
 
@@ -576,6 +609,19 @@ const getCredentialBadge = (id: string) => {
   .certificate-dialog { width: min(94vw, 72rem); max-width: none; max-height: 92vh; overflow: visible; border: 0; border-radius: 1.5rem; padding: 0; color: rgb(15 23 42); background: transparent; }
   .certificate-dialog::backdrop { background: rgba(7, 16, 29, 0.8); backdrop-filter: blur(9px); }
   .dialog-shell { position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 1.5rem; background: #f2f5f7; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.42); }
+  .dialog-shell { max-height: 90vh; overflow-y: auto; }
+  .certificate-dialog[data-kind="track"] .dialog-image-shell { background: linear-gradient(145deg, #f6df9d, #d7b563); }
+  .certificate-dialog[data-kind="certification"] .dialog-image-shell { background: linear-gradient(145deg, #e8edf2, #bcc5ce); }
+  :global(.dark) .certificate-dialog[data-kind="track"] .dialog-image-shell { background: linear-gradient(145deg, #786137, #4e3f25); }
+  :global(.dark) .certificate-dialog[data-kind="certification"] .dialog-image-shell { background: linear-gradient(145deg, #727d89, #46515f); }
+  .track-courses { padding: 1rem 1.25rem; background: #fff8e6; color: #422006; }
+  .track-courses[hidden] { display: none; }
+  .track-courses summary { cursor: pointer; font-weight: 750; }
+  .track-course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .track-course-grid button { border: 1px solid #d7b563; border-radius: 0.75rem; overflow: hidden; background: white; text-align: left; }
+  .track-course-grid button:focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
+  .track-course-grid img { width: 100%; aspect-ratio: 360 / 254; object-fit: contain; background: #f1e3bc; }
+  .track-course-grid span { display: block; padding: 0.65rem; font-size: 0.8rem; font-weight: 650; }
   .dialog-close { position: absolute; z-index: 3; top: 0.75rem; right: 0.75rem; display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; color: white; background: rgba(16, 35, 63, 0.78); backdrop-filter: blur(8px); }
   .dialog-close svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
   .dialog-image-shell { position: relative; display: grid; max-height: 72vh; min-height: 16rem; place-items: center; overflow: auto; background: #dbe5ea; }
