@@ -109,7 +109,7 @@ export const es = {
         title: "Desarrollador Sr",
         company: "SHIFTA",
         description:
-          "Desempeno como Desarrollador Senior en proyectos de gran envergadura. Desarrollo de soluciones estrategicas internas para el ecosistema de YPF e integracion en celulas agiles multidisciplinarias para Galicia Seguros, impulsando la evolucion tecnologica y la modernizacion de sus plataformas digitales.",
+          "Me desempeñé como Desarrollador Senior en proyectos para AESA, una empresa de YPF, y Galicia Seguros. En AESA participé en el desarrollo de soluciones internas con .NET Core 8, Next.js en el frontend e integración de seguridad con Microsoft Entra, utilizando una arquitectura de microservicios. En Galicia Seguros integré células ágiles multidisciplinarias para acompañar la evolución y modernización de sus plataformas digitales.",
       },
       {
         date: "Junio 2018 - Febrero 2024",
@@ -195,6 +195,15 @@ export const es = {
 
       DOTNET: ".NET",
       DOTNET_CORE: ".NET Core",
+      DOTNET8: ".NET Core 8",
+      ENTRA: "Microsoft Entra",
+      MICROSERVICES: "Microservicios",
+      REACT: "React",
+      SQL: "SQL",
+      QUARTZ: "Quartz",
+      XUNIT: "xUnit",
+      OPENXML: "OpenXML",
+      JWT: "JWT",
       TYPESCRIPT: "TypeScript",
       ASPNET_MVC: "ASP.NET MVC",
       ASPNET_WEBAPI: "ASP.NET Web API",
@@ -255,9 +264,9 @@ export const es = {
         title: "Laboratorio de extracción con LLM",
         description: "Laboratorio en Python para transformar texto libre en JSON validado. Las reglas, los modelos de entrada y salida y los ejemplos se definen en Markdown, permitiendo adaptar la extracción a distintos temas sin reescribir la herramienta. Incluye una CLI, ejemplos sintéticos de reclamos y soporte, y conexiones con Groq, OpenAI, Anthropic, Ollama y proveedores compatibles. Orientado a pruebas y prototipos; publicado bajo licencia MIT.",
       },
-      ypf: {
-        title: "YPF · Soluciones internas",
-        description: "Participación como Desarrollador Senior a través de SHIFTA en el desarrollo de soluciones estratégicas internas para el ecosistema de YPF. Trabajo orientado a acompañar necesidades del negocio y la evolución de sus aplicaciones empresariales. Esta ficha presenta una descripción general de la experiencia, sin divulgar código ni información interna del cliente.",
+      aesa: {
+        title: "Labor · AESA",
+        description: "Proyecto de uso interno para AESA, una empresa de YPF, desarrollado entre abril de 2024 y julio de 2025. Participé como Desarrollador Senior a través de SHIFTA en una solución para calcular y verificar costos asociados a los empleados, incluidos comedor, vacaciones y otros conceptos internos. Labor automatizaba flujos mensuales laborales y contables: centralizaba la ingestión de archivos y la validación de datos, aplicaba reglas de negocio y orquestaba cálculos a gran escala. Utilizaba trabajos en segundo plano para atender alta concurrencia y mantener la continuidad de los procesos, junto con entornos de prueba independientes con casos reales. La solución se construyó con .NET Core 8, Entity Framework y SQL en el backend, React y Next.js en el frontend, y una arquitectura de microservicios. La seguridad integraba Microsoft Entra y JWT. También se utilizaron Quartz, xUnit y OpenXML, con configuración, despliegue y monitoreo en Azure.",
       },
       galiciaSeguros: {
         title: "Galicia Seguros · Plataformas digitales",

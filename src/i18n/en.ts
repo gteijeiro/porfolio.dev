@@ -109,7 +109,7 @@ export const en = {
         title: "Senior Developer",
         company: "SHIFTA",
         description:
-          "Work as a Senior Developer on large scale projects. Build strategic internal solutions for the YPF ecosystem and integrate into multidisciplinary agile teams for Galicia Seguros, driving technology evolution and modernization of their digital platforms.",
+          "Worked as a Senior Developer on projects for AESA, a YPF company, and Galicia Seguros. At AESA, I contributed to internal solutions using .NET Core 8, Next.js for the frontend, and Microsoft Entra for security integration, following a microservices architecture. At Galicia Seguros, I joined multidisciplinary agile teams supporting the evolution and modernization of its digital platforms.",
       },
       {
         date: "June 2018 - February 2024",
@@ -193,6 +193,15 @@ export const en = {
       SCRAPING: "Scraping",
       DOTNET: ".NET",
       DOTNET_CORE: ".NET Core",
+      DOTNET8: ".NET Core 8",
+      ENTRA: "Microsoft Entra",
+      MICROSERVICES: "Microservices",
+      REACT: "React",
+      SQL: "SQL",
+      QUARTZ: "Quartz",
+      XUNIT: "xUnit",
+      OPENXML: "OpenXML",
+      JWT: "JWT",
       TYPESCRIPT: "TypeScript",
       ASPNET_MVC: "ASP.NET MVC",
       ASPNET_WEBAPI: "ASP.NET Web API",
@@ -253,9 +262,9 @@ export const en = {
         title: "LLM Extraction Lab",
         description: "Python lab for transforming free-form text into validated JSON. Extraction rules, input and output models, and examples are defined in Markdown, making it possible to adapt the tool to different topics without rewriting it. Includes a CLI, synthetic claims and support examples, and integrations with Groq, OpenAI, Anthropic, Ollama, and compatible providers. Designed for testing and prototyping; released under the MIT license.",
       },
-      ypf: {
-        title: "YPF · Internal Solutions",
-        description: "Contributed as a Senior Developer through SHIFTA to strategic internal solutions for the YPF ecosystem. Work focused on supporting business needs and the evolution of enterprise applications. This overview describes the experience without disclosing client source code or internal information.",
+      aesa: {
+        title: "Labor · AESA",
+        description: "Internal project for AESA, a YPF company, developed between April 2024 and July 2025. I contributed as a Senior Developer through SHIFTA to a solution for calculating and verifying employee-related costs, including cafeteria services, vacation costs, and other internal expenses. Labor automated monthly workforce and accounting workflows: it centralized file ingestion and data validation, applied business rules, and orchestrated large-scale calculations. Background jobs supported high concurrency and process continuity, alongside independent test environments using real-world cases. The solution used .NET Core 8, Entity Framework, and SQL for the backend, React and Next.js for the frontend, and a microservices architecture. Security integrated Microsoft Entra and JWT. The stack also included Quartz, xUnit, and OpenXML, with configuration, deployment, and monitoring on Azure.",
       },
       galiciaSeguros: {
         title: "Galicia Seguros · Digital Platforms",
