@@ -200,7 +200,6 @@ export const en = {
       SQL: "SQL",
       QUARTZ: "Quartz",
       XUNIT: "xUnit",
-      OPENXML: "OpenXML",
       JWT: "JWT",
       TYPESCRIPT: "TypeScript",
       ASPNET_MVC: "ASP.NET MVC",
@@ -264,7 +263,7 @@ export const en = {
       },
       aesa: {
         title: "Labor · AESA",
-        description: "Internal project for AESA, a YPF company. I contributed as a Senior Developer through SHIFTA to a solution for calculating and verifying employee-related costs. Labor automates monthly workflows through data validation, business rules, and calculations across large volumes of data. The solution was built with .NET Core 8, Entity Framework, and SQL for the backend, React and Next.js for the frontend, following a microservices architecture. Security was implemented with Microsoft Entra and JWT. The stack also included Quartz, xUnit, and OpenXML, with configuration, deployment, and monitoring on Azure.",
+        description: "Internal project for AESA, a YPF company. I contributed as a Senior Developer through SHIFTA to a solution for calculating and verifying employee-related costs. Labor automates monthly workflows through data validation, business rules, and calculations across large volumes of data. The solution was built with .NET Core 8, Entity Framework, and SQL for the backend, React and Next.js for the frontend, following a microservices architecture. Security was implemented with Microsoft Entra and JWT. The stack also included Quartz and xUnit, with configuration, deployment, and monitoring on Azure.",
       },
       galiciaSeguros: {
         title: "Galicia Seguros · Digital Platforms",

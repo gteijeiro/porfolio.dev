@@ -202,7 +202,6 @@ export const es = {
       SQL: "SQL",
       QUARTZ: "Quartz",
       XUNIT: "xUnit",
-      OPENXML: "OpenXML",
       JWT: "JWT",
       TYPESCRIPT: "TypeScript",
       ASPNET_MVC: "ASP.NET MVC",
@@ -266,7 +265,7 @@ export const es = {
       },
       aesa: {
         title: "Labor · AESA",
-        description: "Proyecto de uso interno para AESA, una empresa de YPF. Participé como Desarrollador Senior a través de SHIFTA en una solución para calcular y verificar costos asociados a los empleados. Labor automatiza flujos mensuales mediante la validación de datos, la aplicación de reglas de negocio y el procesamiento de cálculos sobre grandes volúmenes de datos. La solución se construyó con .NET Core 8, Entity Framework y SQL en el backend, React y Next.js en el frontend, bajo una arquitectura de microservicios. La seguridad se implementó con Microsoft Entra y JWT. También se utilizaron Quartz, xUnit y OpenXML, con configuración, despliegue y monitoreo en Azure.",
+        description: "Proyecto de uso interno para AESA, una empresa de YPF. Participé como Desarrollador Senior a través de SHIFTA en una solución para calcular y verificar costos asociados a los empleados. Labor automatiza flujos mensuales mediante la validación de datos, la aplicación de reglas de negocio y el procesamiento de cálculos sobre grandes volúmenes de datos. La solución se construyó con .NET Core 8, Entity Framework y SQL en el backend, React y Next.js en el frontend, bajo una arquitectura de microservicios. La seguridad se implementó con Microsoft Entra y JWT. También se utilizaron Quartz y xUnit, con configuración, despliegue y monitoreo en Azure.",
       },
       galiciaSeguros: {
         title: "Galicia Seguros · Plataformas digitales",
